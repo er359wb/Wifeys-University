@@ -54,11 +54,42 @@ day, so the next step is to walk through it with her and have her write the piec
 **MIDTERM: Thursday 2026-11-19 (stated 2026-11-16, three days away).** Scope per her: the
 syllabus list in `Syllabus_Class_and_Objects.md` (1.1 classes, 1.2 overloading member functions,
 1.3 constructors, 1.4 copy constructor, 1.5 destructor, 1.6 `this`, 1.7 linked list) plus operator
-overloading and inheritance. **Format unknown; ask.** Not yet taught at all: destructor, `this`,
-overloading member functions. Plan agreed in outline: day 1 finish `length()` then destructor and
+overloading and inheritance. **Format unknown; ask.** Taught on 2026-11-18 (see the cram-day block below): destructor, `this`, const members,
+initializer list, operators, inheritance. Still untaught: overloading member functions, deep-copy copy constructor. Plan agreed in outline: day 1 finish `length()` then destructor and
 `this` (the linked list gives a natural destructor); day 2 copy constructor and the `Fraction`
 operators `=`, `+=`, `<`, `++`, `[]`; day 3 inheritance review and mixed trace practice. She
 has said her time is short, so keep messages brief.
+
+**Cram day 2026-11-18 (the day before the midterm), what she did and where it stayed shaky.**
+Result of the midterm itself: not reported to me yet. Her answers below are her own unless stated.
+
+| Topic | Evidence | Still shaky |
+|---|---|---|
+| Constructor and destructor order, blocks | Right after one correction (she missed that an inner block's object dies at its own `}`) | **Forgets the destructor lines** in a trace: first answer omitted them in 3 of 5 traces. Rule that helped: list every object with "born / prints / dies at", and `destroyed` lines = `created` + `copy` lines |
+| Copy constructor (`T b(a)`, `T b = a`, pass by value, return by value counted per the slide; elision shown) | Right on the pass-by-value and return cases | Counted a copy for a `T&` parameter twice; counted a `C` for plain assignment `p3 = p1` once. Constructor chosen by argument **type** (`c(a)` is the copy constructor), not just argument count |
+| `this`, name shadowing | Final nested trace right (8) | Mis-read direction of `=` once (`x = this->x`) and treated a bare `x` as the field once. What works: write "parameter" or "field" next to every `x` |
+| `const` after the parentheses | Right on the exam-style question including the trap (`show()` not const) | Had not noticed it before; it is in her Complex/Bank/String sheets |
+| Initializer list | `const` field only via the list (after one miss); declaration-order rule right on the second try | Wrote list order the first time |
+| Operators | member vs friend, `<<`/`>>` signatures, `operator=` chain, return types 5/5, prefix/postfix `++` after one swap of old/new | Guessed `=` can be a friend (it must be a member). Swapped old/new values of `++a`/`a++`; fixed by tracing plain `int` first |
+| Inheritance | Private base member not usable (right); base-first construction right on `Dog`; the `X, Y, Z` three-level trace right on the third attempt | First attempt wrote only `Z+` and invented `destroy z` lines; needed the Vehicle/Car walkthrough. Asked how to know when a destructor runs (answered with the scope rule) |
+| `virtual` | Column "with virtual" right | **Not secure.** Asked three times what it does. "Without virtual" column wrong: she wrote both versions printing (`... woof`). The follow-up (array `zoo` reordered) was never answered |
+| `.` versus `->`, `<<`/`>>` bodies | Explained when she asked | `->` is new to her in this form |
+
+Not touched that day: the linked list (her `length()` still has `getData` where `getNext` belongs),
+the `Complex` re-teach, `MyString`. She twice said she saw the answer in her typing bar before
+answering, so one multiple-choice answer was discarded as evidence; ask her to answer in her own words.
+She received `MIDTERM_BRIEF.md` (committed) and a combined text file of all this semester's sheets
+and lectures (made in the scratchpad, not committed), and a one-screen cheat sheet minutes before the exam.
+
+**2026-11-26, new in-class task (photo of the teacher's screen; Dev-C++ 5.11 with TDM-GCC 4.9.2 confirmed).**
+Quote: "please add object member: opendate for your creditaccount (derived) // complete its
+constructors & destructor // display possible information on the screen"; `main` is
+`creditaccount a(..); a.display(); return 0;`. The base `display()` already prints the balance and then
+calls `opendate.print();`. The teacher said **no virtual**. I do not yet have her full file (the `Date`
+class, the base `Account`, her `creditaccount`); ask her to paste it so her own names are kept. Plan:
+(1) add the `Date` member, (2) constructor with an initializer list for base and member,
+(3) destructor, (4) `display()`. Construction order: base, then members, then the derived body; destruction
+in reverse. Guide one step at a time.
 
 **Fraction, what each piece cost her (so the next session aims at the real gaps):**
 
@@ -538,6 +569,15 @@ rounds of correction on any new program shape.
    Asked for a swap, she wrote find-the-maximum. Check that her code actually
    *moves* something when the task is to move something.
 
+9. **Forgets destructor output in a trace** (blocks, function ends, `main`'s `}`), and adds
+   output that nothing prints (`destroy z`, values of numbers). Only `cout` lines print.
+10. **Pass by reference counted as a copy**, and plain assignment counted as a copy
+    construction. Look for `&` in the header; a type before the name means "new object".
+11. **Reads a bare `x` as the field when a parameter has the same name.** Label every `x`.
+12. **Gives one answer where the question has several** (multiple choice with two right
+    options, "two columns"). Say how many answers are expected.
+13. **Takes the suggested reply in her typing bar as her answer.** Ask for her own words.
+
 ### Older pattern (from session 1, still worth watching)
 
 The variable in the loop condition and the variable actually changing in the
@@ -605,6 +645,16 @@ exercise). Less frequent now, but was the dominant error early on.
   concrete counter-evidence, and only resume once that was settled.
 
 ---
+
+### Added 2026-11-18 / 2026-11-26
+
+- She asked for **exercises and test questions in English** (she studies in English); explanations stay in Russian.
+- She asked to be given the **whole program**, not fragments, "so I can look at it".
+- A **table to fill in** (object / born / prints / dies at; or call / with virtual / without) works far better
+  than free text; she answers tables correctly more often than prose.
+- When she says "I don't understand how to read this", walk the **same example line by line in numbered steps**
+  on a different example, then re-ask the original. Telling her what something is *like* (e.g. `virtual` "like
+  const") did not help her; what it *does* mechanically did.
 
 ## 4. Exam format (from her, not written in any document)
 
