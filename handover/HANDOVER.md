@@ -91,6 +91,14 @@ class, the base `Account`, her `creditaccount`); ask her to paste it so her own 
 (3) destructor, (4) `display()`. Construction order: base, then members, then the derived body; destruction
 in reverse. Guide one step at a time.
 
+**2026-11-30, the full written version of that task arrived** (three photos of the sheet plus the teacher's
+example program): `curriculum/Bank_ObjectMember_task.md`. It asks for `Account` with `Date openDate`,
+`SavingAccount`, `CreditCardAccount` with `Date dueDate`, **one trace line in every constructor and
+destructor**, constructors with member initializer lists, six `main` checks (including accounts inside
+`{ }` blocks and a copy-construct of an account) and a Section 7 table of the observed construction and
+destruction order ("complete and show me"). What was built on 2026-11-26 (`Bank_opendate*.cpp`, tutor-written,
+in the scratchpad only) is a smaller earlier version and does not meet this sheet. Deadline not known; ask her.
+
 **Fraction, what each piece cost her (so the next session aims at the real gaps):**
 
 | Piece | What went wrong, in order | What fixed it |
