@@ -1,6 +1,7 @@
 # Handover
 
-Last updated: 2026-11-21 (Lab 2 4-bit adder built and simulated; see
+Last updated: 2026-12-08 (back to Ch4: behavioral verified, structural
+started. 2026-11-21: Lab 2 4-bit adder built and simulated; see
 Next steps 6. Before that, 2026-11-16: Ch4 VHDL started: entity and dataflow
 verified; then she switched to Ch5 because her lecture is there.
 Earlier: midterm 2026-10-26, Lab 1 report finished 2026-11-07.)
@@ -220,10 +221,24 @@ now on Ch5 and Ch4 can wait ("к этому придём после").
 - Taught and worth reusing: Ch2 -> VHDL table (AB -> `a AND b`,
   A + B -> `a OR b`, B̄ -> `NOT b`, brackets stay); VHDL refuses AND/OR
   mixed without brackets (equal priority, unlike Ch2).
-- **Behavioral (PROCESS, sensitivity list): posted, not answered.**
-  Questions waiting: and3 in behavioral style; `PROCESS(x)` with y
-  changing — does it wake up? Structural (COMPONENT, PORT MAP), 4.3-4.8
-  not started.
+- **Behavioral (PROCESS, sensitivity list) — verified 2026-12-08** (she
+  came back to Ch4 after Lab 2). First try: names swapped
+  (`architecture and3 of behavioral_style`), then `process (f)` and an
+  unneeded `case f is`, plus "idk what is this program for". Fixed by:
+  the template `ARCHITECTURE <own name> OF <entity name> IS` with her
+  own earlier correct dataflow line as proof; "behavioral = your
+  dataflow line + the PROCESS wrapper"; "the list holds what wakes the
+  process, i.e. the inputs". She then wrote and3 behavioral correctly
+  (looking at the picture) and answered the missing-y question fully
+  (does not wake; s stays 0, should be 1). She asked whether keywords
+  must be in capitals: no, VHDL is case-insensitive (slide 4.3).
+- **Structural: step A posted 2026-12-08** (COMPONENT + SIGNAL, mapped
+  to her Lab 1 BDF full adder; picture with pins blue / internal
+  signals orange). Questions waiting: which adder4 wires are SIGNALs
+  (c1-c3); write the COMPONENT for a given fulladder entity. Step B
+  (PORT MAP, h2 line, `carry <= h1_c OR h2_c;`) not yet taught. The
+  slide itself stops after the h1 line and writes `SINGAL` (noted in
+  the `.md`). 4.3-4.8 not started.
 - Slide quirks in `04_chapterB_vhdl.md`: the dec2to4 example declares
   w1, w0 but uses w(1), w(0), has an extra `)` and ends with
   `END ha_concurrent;`; the with-select mux assigns `y` though the port
@@ -344,10 +359,12 @@ timing diagram, NOR table review).
 
 ## Next steps
 
-0. **Current (2026-11-16): Ch5 in order from 5.1**, following her
-   lecture. Ch4 resumes later at the behavioral step (its questions are
-   unanswered); Ch5's VHDL part (5.8) needs PROCESS and IF from Ch4, so
-   teach those first when 5.8 comes. Ch3 multiplexers are a
+0. **Current (2026-12-08): Ch4 again, at structural (step A answers
+   pending, then PORT MAP), then 4.3 onward in order.** Ch5 was
+   started 2026-11-16 at 5.1 (timing diagram and NOR table correct; the
+   "which device needs memory" check is unanswered) and paused when she
+   asked to continue Ch4. Ch5's VHDL part (5.8) needs PROCESS and IF from
+   Ch4. Ch3 multiplexers are a
    prerequisite for 5.7.6 (parallel load) and the Ch4 mux examples.
 
 The agreed order is Ch1 -> Ch2 -> Ch3, example-driven, with a final

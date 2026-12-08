@@ -123,10 +123,16 @@ ARCHITECTURE f_adder OF full_adder IS
 BEGIN
   --2 PORT MAP clauses used to instantiate 2 components
   h1: half_adder PORT MAP(a=>x, b=>y, s=>h1_s, c=>h1_c);   --mappings in parenthesis
-  -- (a second instantiation h2, and an OR2 to combine h1_c/h2_c into carry,
-  --  continues beyond what's captured here)
 END f_adder;
 ```
+[slide gap: slide 13 stops after the h1 line, and slide 14 is already
+4.3; the h2 instantiation, the OR for carry and `END f_adder;` are not
+on any slide. Completing it from the slide's block diagram (cin -> a,
+h1_s -> b of the second HA):
+`h2: half_adder PORT MAP(a=>cin, b=>h1_s, s=>sum, c=>h2_c);` and
+`carry <= h1_c OR h2_c;`]
+[slide typo: the slide writes `SINGAL h1_s,h1_c,h2_c:BIT;`; the keyword
+is SIGNAL.]
 (Wiring per the block diagram: cin and h1's sum s feed a second HA;
 that HA's carry plus h1's carry feed an OR gate to produce `carry`;
 the second HA's sum is the final `sum`.)
