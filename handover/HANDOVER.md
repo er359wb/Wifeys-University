@@ -6,6 +6,18 @@ Next steps 6. Before that, 2026-11-16: Ch4 VHDL started: entity and dataflow
 verified; then she switched to Ch5 because her lecture is there.
 Earlier: midterm 2026-10-26, Lab 1 report finished 2026-11-07.)
 
+## FINAL EXAM: structure known (2026-12-09), date not yet known
+
+She forwarded the class announcement of the final exam question types:
+I Fill in blanks 22%; II True or False 10%; III Function
+simplifications 20%; IV Combinational circuits 24%; V Counter design
+12%; VI Sequential circuit design, building the state diagram 12%.
+VHDL (Ch4) has no section of its own. Mapping: III = Ch2 (algebra,
+K-maps, don't-cares); IV = Ch3 (design, adders, mux, decoders, code
+converters); V = Ch5 5.7 (needs flip-flops 5.2-5.6 first); VI = Ch6;
+I/II = any chapter. Not yet taught: mux/decoders/converters, Ch5
+beyond 5.1, all of Ch6.
+
 ## Progress so far
 
 Curriculum in place: `curriculum/slides/` (6 decks, each with a `.md`
