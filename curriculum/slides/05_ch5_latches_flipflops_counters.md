@@ -285,6 +285,13 @@ exercise: how to implement other modulo-X counters, e.g. modulo-60
 
 ### 5.7.8 Modulo-X Counters in QUARTUS II
 
+PDF page map for 5.7.7-5.7.8 (the PDF is image-only): p.38-39
+modulo-N/modulo-6, p.40 BCD counter, p.41 BCD with carry out,
+p.42-43 Exercises 1-2, p.44 cascading 2 BCD (modulo-100), p.45
+modulo-24 with the modulo-60 question, p.46 74160 pins, p.47 modulo-24
+with 74160s in Quartus, p.48 simulation result, p.49 Exercise 3,
+p.57-58 VHDL code of the 74160.
+
 Example: the modulo-10 counter using the **74160** chip (74161 is the
 analogous plain 4-bit up counter without BCD wraparound). Pin
 functions: **LDN** (Load, active low), **A,B,C,D** (parallel data
@@ -294,10 +301,11 @@ out), **CLRN** (Clear, active low), **CLK**, **QA~QD** (outputs,
 QD~QA = Q3~Q0).
 
 The **modulo-24 counter with two 74160s** in Quartus II: both chips'
-LDN driven from a shared NAND3 gate (inputs QL0, QL1, QR1 — i.e. it
-detects reaching binary 24 across the two 4-bit groups: left nibble's
-bits 0,1 and right nibble's bit 1) that pulls LDN low to reload both
-counters to 0 simultaneously once the combined count would reach 24;
+LDN driven from a shared NAND3 gate (inputs QL0, QL1, QR1). The left
+chip (QL, units digit) has A-D tied to GND and ENT/ENP to VCC; its RCO
+drives the right chip's (QR, tens digit) ENT/ENP. The NAND3 detects
+units = 3 (QL1 QL0 = 11) and tens = 2 (QR1 = 1), i.e. the count **23**,
+and pulls LDN low so both counters load 00 on the next clock edge;
 ENT/ENP tied to VCC (always enabled) with the left counter's RCO
 driving the right counter's chain; outputs relabeled QL0-QL3 (left/
 tens digit) and QR0-QR3 (right/units digit) plus a combined carry
