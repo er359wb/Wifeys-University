@@ -441,6 +441,27 @@ mixed mock and a one-page formula sheet before Monday.
    End Time stopped at 1 us and had to be re-applied. Final simulation
    checked correct on 0-440 ns (incl. 1111 + 0001 -> s 0000, cout 1) and
    earlier run showed cin = 1 cases correct.
+7. **Lab 3: modulo-24 and modulo-60 counters** (teacher said only
+   "design of modulo 24 and 60 counters"). Done the slide-47 way: two
+   74160 BCD counters in a schematic, project C:\DLC\COUNTER\modulo24
+   (device MAX 10 10M50DAF484C7G, set after she pressed Finish early and
+   got Cyclone V). Concepts covered before wiring: MOD = modulo; 4 bits =
+   MOD-16 (she answered); 74160 = MOD-10 vs 74161 = MOD-16 (first said
+   74161 goes 1001 -> 0, then 1010 after a hint); BCD vs Gray (she
+   confused BCD with the Gray XOR chain, and "10 states" with "after
+   10"); RCO -> ENT/ENP; active-low LDN/CLRN; NAND vs AND (slide 39
+   uses AND with active-high Load, 74160 needs NAND). She derived the
+   23 bits herself (tens QB, units QB QA) after a format example.
+   Slide 47 detail: tens CLRN is unconnected there (she noticed);
+   unconnected CLRN defaults to 1. modulo24: compiled 0 errors, 10 pins,
+   8 registers; simulation (clock 20 ns, groups QL/QR, Unsigned Decimal)
+   counts 00-23 -> 00, carry low at 23. Group bit order was reversed
+   again until Reverse Group or Bus Bit Order; she read 1000 as "8 times"
+   before seeing it was 0001 mirrored. Next: modulo-60 (she should derive
+   the 59 NAND inputs herself: tens 5 = QC QA, units 9 = QD QA), then the
+   report. She also watched an external video on ripple MOD counters and
+   proposed 5-bit/6-bit binary counters (correct for binary, but the lab
+   follows the BCD slide design).
 Per CLAUDE.md: nothing above is "done" unless it says verified with her
 own correct answers. Consensus, canonical SOP from a truth table, K-map
 and the circuit-building topic are explicitly not done.
