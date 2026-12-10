@@ -1,12 +1,21 @@
 # Handover
 
-Last updated: 2026-12-08 (back to Ch4: behavioral verified, structural
+Last updated: 2026-12-10 (final exam review deck received, see FINAL
+EXAM. 2026-12-08: back to Ch4, behavioral verified, structural
 started. 2026-11-21: Lab 2 4-bit adder built and simulated; see
 Next steps 6. Before that, 2026-11-16: Ch4 VHDL started: entity and dataflow
 verified; then she switched to Ch5 because her lecture is there.
 Earlier: midterm 2026-10-26, Lab 1 report finished 2026-11-07.)
 
 ## FINAL EXAM: structure known (2026-12-09), date not yet known
+
+**2026-12-10: she sent the teacher's review deck, `curriculum/Review.md`
+— the authoritative scope.** Key points: CH5 latches are OUT (only
+edge-triggered D/T/JK expressions + modulo-N counter); CH6 sequence
+detectors like "101", "1010", "1011" (not only the slide's "11"); CH4 =
+VHDL file parts + adder/flip-flop/counter examples; CH3 = analysis
+steps, design steps, building blocks. Its hidden slide calls the 22%
+section "Conversions". She asked when the exam is: no answer yet.
 
 She forwarded the class announcement of the final exam question types:
 I Fill in blanks 22%; II True or False 10%; III Function

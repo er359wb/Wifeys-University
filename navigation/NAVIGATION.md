@@ -19,6 +19,9 @@ hand instead. See CLAUDE.md's "Repo navigation map" section.
 ├── curriculum/
 │   ├── SYLLABUS.md        — topic breakdown per unit (1-6), derived
 │   │                        from the slides, with textbook cross-refs
+│   ├── Review.pptx / .md  — teacher's FINAL EXAM scope list per chapter
+│   │                        + question types and score shares (7
+│   │                        slides; read the .md)
 │   ├── slides/            — 6 lecture decks (PDF), numbered 01-06 =
 │   │                        study order (units 1-6). Each PDF has a
 │   │                        same-name .md companion (e.g.
@@ -54,6 +57,8 @@ hand instead. See CLAUDE.md's "Repo navigation map" section.
   (accurately, page by page) and is the read-optimized copy going
   forward — don't re-render the PDF unless there's a discrepancy, a gap
   noted in the `.md`, or Wifey asks to see the original directly.
+- Preparing for the final exam: start from `curriculum/Review.md`
+  (what each chapter contributes, what is excluded, score shares).
 - Finding material on topic X: check `curriculum/SYLLABUS.md` first for
   which unit and textbook section covers it, then open the
   corresponding slide deck and/or textbook section.
