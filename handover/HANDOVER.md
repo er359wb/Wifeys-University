@@ -7,7 +7,7 @@ Next steps 6. Before that, 2026-11-16: Ch4 VHDL started: entity and dataflow
 verified; then she switched to Ch5 because her lecture is there.
 Earlier: midterm 2026-10-26, Lab 1 report finished 2026-11-07.)
 
-## FINAL EXAM: structure known (2026-12-09), date not yet known
+## FINAL EXAM: Monday 2026-12-14 (she told me on Friday 2026-12-11)
 
 **2026-12-10: she sent the teacher's review deck, `curriculum/Review.md`
 — the authoritative scope.** Key points: CH5 latches are OUT (only
@@ -15,7 +15,13 @@ edge-triggered D/T/JK expressions + modulo-N counter); CH6 sequence
 detectors like "101", "1010", "1011" (not only the slide's "11"); CH4 =
 VHDL file parts + adder/flip-flop/counter examples; CH3 = analysis
 steps, design steps, building blocks. Its hidden slide calls the 22%
-section "Conversions". She asked when the exam is: no answer yet.
+section "Conversions".
+
+Plan agreed 2026-12-11 (3 days left): 1) flip-flop expressions D, T, JK;
+2) modulo-N counter design; 3) Ch6 state diagram for a sequence
+detector; 4) Ch3 multiplexers and decoders; 5) VHDL examples (adder,
+flip-flop, counter); 6) mixed mocks Ch1/Ch2 and a cheat sheet. Ch4 step
+"structural" and the adder8 check question are parked.
 
 She forwarded the class announcement of the final exam question types:
 I Fill in blanks 22%; II True or False 10%; III Function
