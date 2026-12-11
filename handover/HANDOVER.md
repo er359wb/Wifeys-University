@@ -1,7 +1,7 @@
 # Handover
 
-Last updated: 2026-12-10 (final exam review deck received, see FINAL
-EXAM. 2026-12-08: back to Ch4, behavioral verified, structural
+Last updated: 2026-12-11 (trainer module 1 flip-flops done, 13/14;
+see FINAL EXAM. 2026-12-10: final exam review deck received. 2026-12-08: back to Ch4, behavioral verified, structural
 started. 2026-11-21: Lab 2 4-bit adder built and simulated; see
 Next steps 6. Before that, 2026-11-16: Ch4 VHDL started: entity and dataflow
 verified; then she switched to Ch5 because her lecture is there.
@@ -35,6 +35,18 @@ test is saved to the artifact db, collection `attempts` (kind, module,
 step, firstTry/total, missed; for finals score and wrong answers):
 read it with ArtifactData `list` before judging what she has learned. Ch4 step
 "structural" and the adder8 check question are parked.
+
+**Module 1 results (2026-12-11):** steps s1-s5 done (s2 two misses on
+the first try, s3 4/4 after a re-explanation, s4 missed the JK
+equation once); final test taken twice, 13/14 both times. Two remaining
+gaps, each seen twice: (a) she thinks Q follows the input between clock
+edges (s2 and final 1: "Q changes together with D"); (b) she treats T as
+the value copied into Q instead of a command (step quiz answer "1,1,1"
+for three T=1 edges; final 2: Qn=1, T=0 -> she said 0). Before s3 she
+did not know how to read a timing diagram at all (what Clock is, what
+the dashed lines and dots mean); a drawn diagram plus a per-edge table
+(T at the edge | Q before | rule | Q after) fixed it. Task #11 stays open
+until she answers a targeted check on (a) and (b).
 
 She forwarded the class announcement of the final exam question types:
 I Fill in blanks 22%; II True or False 10%; III Function
@@ -308,6 +320,10 @@ timing diagram, NOR table review).
 - **Mechanics are reliable; picking the right rule is not.** Substituting
   values, opening brackets and spotting a combining pair are solid. What
   breaks is the choice of rule and the labels attached to it.
+- **Timing diagrams need an explicit reading procedure.** She could not
+  read Clock/T/Q waveforms until shown: time runs left to right, high =
+  1, act only at the dashed edge lines, the dot is the input at that
+  edge, then a per-edge table. Give her the table, not just the picture.
 - **She follows her teacher's method.** She asked outright why a
   different method was shown. Use the method and notation from her
   lecture; mention alternatives only in passing.
