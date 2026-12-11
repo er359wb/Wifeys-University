@@ -103,6 +103,34 @@ exhaustive minimizer script; detector tables by brute force. Next
 exam-level counter task promised after she finishes the counters
 module.
 
+**Written counter tasks 10-12 on paper (2026-12-11 evening):** she did
+not know how to draw a 74160/74161 circuit at all, so she got a blank
+wiring template image (fixed pins in black, her decisions in orange)
+and later a full two-chip diagram (new wires in blue). All three were
+solved only with step-by-step guidance:
+1. Task 10 (74161 mod-12): asked why the 74161 is used (74160 stops at
+   9, mod-12 must reach 11). She first read "11" as two 1-bits, then
+   put the last number 1011 on D C B A (mixing the roles: NAND detects
+   *when* to jump, D C B A is *where* to jump). Fixed with a worked
+   5..13 example and a per-edge table.
+2. Task 11 (74160 counting 2-8): first drawing had 3 bits and "MOD-8,
+   2^3" (carried over from the T flip-flop counter) and NAND(QA,QB,QC)
+   ("last number = all ones"); a trace showing the count never reaches
+   8 fixed it. She also called it mod-8 (it is mod-7).
+3. Bubbles / active-low: she put CLRN = 0 and Clock = "1"; did not know
+   what the bubble means. "Bubble = NOT before the inside; with a bubble
+   0 switches the input on" plus a STOP/RESET drill (STOP wrong once,
+   then RESET and CLRN right). The N in CLRN/LDN = active-low.
+4. Task 12 (two 74160, mod-36): NAND detection right; wiring wrong
+   twice (no CLK, both chips enabled by 1, NAND output not to LDN, later
+   NAND inputs swapped after she swapped chip roles). She did not know
+   what ENP/ENT or RCO do: taught EN = "may count", EN = 0 freezes (she
+   answered 0, then 7 before getting it; then 5, 3 right) and RCO = 1
+   only on 9 = carry to tens (43 -> 44, 49 -> 50 right). Then 35 ->
+   NAND = 0 -> LDN = 0 -> load 00 right.
+Task 13 (M-input analysis) was set next. Task #13 stays open: none of
+10-12 was independent; a fresh unguided counter task is still needed.
+
 **Trainer version 4 (2026-12-11):** module 2 "Modulo-N counters" (6
 steps: counter basics, T-counter T_n = AND of lower bits, Enable/Clear/
 Load + 74160 pins, modulo-N design by synchronous load detecting N-1
@@ -397,6 +425,15 @@ timing diagram, NOR table review).
   numbers, then the same steps on hers, works** (counter 0101 example ->
   she did 0111). Tables she draws by hand are her best evidence; she
   asks good "which direction" questions once a table is in front of her.
+- **Use the English term for chip and timing words.** On 2026-12-11 she
+  did not recognize "фронт" (edge) and asked for English: rising edge,
+  enable, load, clear, carry, active-low, LSB/MSB. Explanations can stay
+  in Russian, but name the thing as it appears on the exam.
+- **For circuit drawing, give a picture template first.** She could not
+  start a chip circuit from a text description; a rendered template
+  (fixed parts in one colour, her decisions marked "?") got her drawing.
+  When she does not know what a pin does, teach that pin alone with a
+  tiny drill before returning to the task.
 - **Timing diagrams need an explicit reading procedure.** She could not
   read Clock/T/Q waveforms until shown: time runs left to right, high =
   1, act only at the dashed edge lines, the dot is the input at that
