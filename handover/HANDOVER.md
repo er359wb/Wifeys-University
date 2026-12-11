@@ -46,7 +46,28 @@ for three T=1 edges; final 2: Qn=1, T=0 -> she said 0). Before s3 she
 did not know how to read a timing diagram at all (what Clock is, what
 the dashed lines and dots mean); a drawn diagram plus a per-edge table
 (T at the edge | Q before | rule | Q after) fixed it. Task #11 stays open
-until she answers a targeted check on (a) and (b).
+until she answers a targeted check on (a) and (b). Check in chat: T=0 hold with Qn=0
+(not discriminating), D between edges (a) correct, JK 00 hold correct;
+the discriminating T sequence (Q=1, T = 0,1,0) she answered 1,1,1, so
+she still reads T = 1 as "make Q = 1" (pointed at edge 2, retry pending).
+
+**Trainer version 4 (2026-12-11):** module 2 "Modulo-N counters" (6
+steps: counter basics, T-counter T_n = AND of lower bits, Enable/Clear/
+Load + 74160 pins, modulo-N design by synchronous load detecting N-1
+with only the 1-bits (AND, or NAND for active-low LDN), reading a given
+74160 circuit (modulo = detected - loaded + 1), cascading for 100/24/60;
+15-question final). Verified against slides p.39 (mod-6: AND of Q2,Q0)
+and p.40 (mod-10: AND of Q3,Q0). Her request: exam-format practice, not
+only multiple choice, matching the final's sections and weights and her
+midterm. Added "Пробный экзамен": sections I-V with typed answers
+(fill-in conversions, T/F, Boolean expressions auto-checked by truth
+table with half credit when equivalent but not minimal, 74160 counter
+gate inputs checked by simulating the count), results saved as
+kind 'exam' with per-section scores. Section VI waits for the Ch6
+module. A web search found similar university finals (UESTC 74163
+variable-modulus counter, sequence detectors), but the pages are blocked
+by this environment's network, so the tasks are written from her
+midterm, Review.md and the slides.
 
 She forwarded the class announcement of the final exam question types:
 I Fill in blanks 22%; II True or False 10%; III Function
