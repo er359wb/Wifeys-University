@@ -50,6 +50,21 @@ until she answers a targeted check on (a) and (b). Check in chat: T=0 hold with 
 (not discriminating), D between edges (a) correct, JK 00 hold correct;
 the discriminating T sequence (Q=1, T = 0,1,0) she answered 1,1,1, so
 she still reads T = 1 as "make Q = 1" (pointed at edge 2, retry pending).
+Later the same day the counter re-teach settled it: in her own
+handwritten tables she applied T = 0 as hold and T = 1 as flip correctly
+every time (2-bit and 3-bit tables, 0111 -> T = 1111 -> 1000), so task
+#11 is closed.
+
+**Counter from T flip-flops (5.7.2), 2026-12-11:** she said she did not
+understand trainer step s2. Re-taught in chat: 2-bit table with "did it
+flip?" columns, then she drew Q1Q0 -> T1T0 herself (one T0 slip, fixed),
+asked the right conceptual question (is T derived from Q or Q from T?
+answer: design goes Q -> T, the running circuit goes T -> Q; T is the
+command, not the next value), derived T1 = Q̄1Q0 + Q1Q0 = Q0 by combining
+(first guessed absorption), filled the full 3-bit T2/T1/T0 table
+correctly, T3 = Q2Q1Q0 correct, and after a worked example on 0101 did
+0111 -> 1000 correctly. Next: trainer counters s2 retry, s3-s6, final,
+then the mock exam.
 
 **Trainer version 4 (2026-12-11):** module 2 "Modulo-N counters" (6
 steps: counter basics, T-counter T_n = AND of lower bits, Enable/Clear/
@@ -341,6 +356,10 @@ timing diagram, NOR table review).
 - **Mechanics are reliable; picking the right rule is not.** Substituting
   values, opening brackets and spotting a combining pair are solid. What
   breaks is the choice of rule and the labels attached to it.
+- **When a question's wording loses her, a worked example on different
+  numbers, then the same steps on hers, works** (counter 0101 example ->
+  she did 0111). Tables she draws by hand are her best evidence; she
+  asks good "which direction" questions once a table is in front of her.
 - **Timing diagrams need an explicit reading procedure.** She could not
   read Clock/T/Q waveforms until shown: time runs left to right, high =
   1, act only at the dashed edge lines, the dot is the input at that
