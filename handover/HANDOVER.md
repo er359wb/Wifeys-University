@@ -20,7 +20,20 @@ section "Conversions".
 Plan agreed 2026-12-11 (3 days left): 1) flip-flop expressions D, T, JK;
 2) modulo-N counter design; 3) Ch6 state diagram for a sequence
 detector; 4) Ch3 multiplexers and decoders; 5) VHDL examples (adder,
-flip-flop, counter); 6) mixed mocks Ch1/Ch2 and a cheat sheet. Ch4 step
+flip-flop, counter); 6) mixed mocks Ch1/Ch2 and a cheat sheet.
+
+**Study trainer (2026-12-11, her request):** she asked for "a program"
+where she learns a little at a time with a test after each part and a
+final test per topic. Built as a private artifact,
+https://claude.ai/artifact/VafYHmPtLkAg93ZE9Zm6Jx (source was in the
+session scratchpad; recover it with Artifact `read`). Module 1
+"Flip-flops D, T, JK" is filled (5 steps + 14-question final test);
+the other five modules are listed as "скоро" and get filled as we
+reach them. Step quizzes: first wrong answer shows a hint, second shows
+the answer (her rule from 2026-11-16). Every finished step and final
+test is saved to the artifact db, collection `attempts` (kind, module,
+step, firstTry/total, missed; for finals score and wrong answers):
+read it with ArtifactData `list` before judging what she has learned. Ch4 step
 "structural" and the adder8 check question are parked.
 
 She forwarded the class announcement of the final exam question types:
