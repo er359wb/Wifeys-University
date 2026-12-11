@@ -66,6 +66,24 @@ correctly, T3 = Q2Q1Q0 correct, and after a worked example on 0101 did
 0111 -> 1000 correctly. Next: trainer counters s2 retry, s3-s6, final,
 then the mock exam.
 
+**Study plan agreed 2026-12-11 (she asked how much per day):** Fri:
+counters module. Sat morning: mock exam I-V (Ch1/Ch2 refresh, review her
+mistakes); Sat afternoon: Ch6 module (new). Sun morning: Ch3 mux/decoder
++ short VHDL reading; Sun afternoon: full mock incl. VI; Sun evening:
+cheat sheet. Mon: nothing new. If short on time, cut VHDL first.
+
+**Trainer version 5 (2026-12-11):** module "Sequence detector (Ch6)" (6
+steps: what a detector is + Moore/Mealy; slide "11" Moore diagram and
+state table; recipe for 101 Moore with the "longest end = beginning"
+rule for wrong bits; Mealy 101 (w/z on arrows, one state fewer); state
+table, flip-flop count, D = next state, design-step order; drill on
+1010/1011; 15-question final). All transition tables were generated and
+brute-force checked by script; the "11" tables match slides 6.2.2/6.3.2.
+Mock exam section VI added: state tables (select cells) for a Moore
+"1011" and a Mealy "1010" detector, partial credit per cell; she draws
+the diagram on paper. Modules left to build: mux/decoder, VHDL, cheat
+sheet.
+
 **Trainer version 4 (2026-12-11):** module 2 "Modulo-N counters" (6
 steps: counter basics, T-counter T_n = AND of lower bits, Enable/Clear/
 Load + 74160 pins, modulo-N design by synchronous load detecting N-1
