@@ -84,6 +84,25 @@ Mock exam section VI added: state tables (select cells) for a Moore
 the diagram on paper. Modules left to build: mux/decoder, VHDL, cheat
 sheet.
 
+**Trainer version 6 (2026-12-11), her request "all possible written
+tasks":** she said the midterm design task (rock-paper-scissors, 2-bit
+codes R=00 P=01 S=10, outputs W_A/W_B) only needed truth table -> K-map
+("таблица с квадратиками", she forgot the name) -> simplest SOP, no
+circuit. Added module "Письменные задачи": 17 exam-level tasks done on
+paper, final answers typed and auto-checked (expressions by truth table
+with don't-cares, minimality by literal count; counter gates by
+simulating the count; state tables per cell). Retry allowed; the
+solution appears only when she presses "Показать решение" (logged as
+kind 'task-reveal'). Tasks: IV design (RPS, BCD->Excess-3, 2-bit
+comparator, full adder, 3-of-4 vote), IV analysis (NOR/AND -> XOR), III
+K-maps (4-var, 3-var with two minimal answers, with don't-cares), V
+(74161 mod-12, 74160 counting 2-8, two 74160 mod-36, M-input analysis
+like slide Exercise 2), VI (110 Moore, 1001 Mealy, 0110 Moore, full
+"10" Moore design with D flip-flops). All minimal answers computed by an
+exhaustive minimizer script; detector tables by brute force. Next
+exam-level counter task promised after she finishes the counters
+module.
+
 **Trainer version 4 (2026-12-11):** module 2 "Modulo-N counters" (6
 steps: counter basics, T-counter T_n = AND of lower bits, Enable/Clear/
 Load + 74160 pins, modulo-N design by synchronous load detecting N-1
