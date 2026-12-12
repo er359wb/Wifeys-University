@@ -147,6 +147,27 @@ solved only with step-by-step guidance:
    A-D, and active-low marks (bubble, N, bar, "\", or nothing in VHDL
    `Clr`). Task #13 closed.
 
+**Mock exam, first full attempt (2026-12-12): 22/100** (I 6/22, II
+8/10, III 0/20, IV 0/24, V 8/12, VI 0/12 not yet taught). Her reaction:
+"капец". Diagnosed gaps:
+1. Hex letters shifted by one: she uses A = 9 (25 -> "1A"; 3A.C ->
+   0011 1001.1011, i.e. A = 1001, C = 1011).
+2. Wrong target/direction: 3A.C to decimal answered in binary; Gray
+   asked binary -> Gray, she decoded Gray -> binary (1011 -> 1101); the
+   BCD field held a hex answer.
+3. Signed 1's/2's complement and Excess-3: blank ("не знаю").
+4. II: said False to "Q of an edge-triggered D FF changes only at the
+   edge" (old gap (a) again).
+5. III: K-maps miss quads (BD centre, CD column) and include 0-cells
+   (AB'C took 11, BC'D took 13); algebra A'D + ABCD -> "D + BC" (x + x' = 1
+   on different products, then dropped one letter instead of absorbing);
+   AB'+A'B+BC'+B'C -> "A xor B xor C".
+6. IV: majority written as exactly-two (missed 111); NAND-NAND analysis
+   gave B + C (lost A); XOR3 minterms unknown; BCD >= 5 blank.
+7. V: mod-60 right except "U4" for the units 9 bit (should be U3).
+Plan changed: Sat = fix 1-6 (Ch1, K-maps, IV), Sun morning = Ch6, Sun
+afternoon = second mock, Sun evening = cheat sheet; VHDL dropped.
+
 **Trainer version 4 (2026-12-11):** module 2 "Modulo-N counters" (6
 steps: counter basics, T-counter T_n = AND of lower bits, Enable/Clear/
 Load + 74160 pins, modulo-N design by synchronous load detecting N-1
