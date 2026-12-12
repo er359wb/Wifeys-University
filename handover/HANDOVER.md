@@ -221,7 +221,20 @@ afternoon = second mock, Sun evening = cheat sheet; VHDL dropped.
    twice (copying from the slide's "11" example). Given the full table
    with each cell traced to her own diagram; stopped for the day (tired,
    errors were copying, not logic).
-Next: K-maps for Y2 (= w·y1), Y1 (= w'), z (= y2) for the "01" detector
+5. K-map step (same evening, continued): Y2 map walked through, but she
+   drew a 4x4 map and said "вообще ничего не понимаю", then "зачем мы их
+   разделили Y2 и Y1?". Explained: two D flip-flops, one bit each, one
+   K-map per wire (like S and Cout in the full adder); drew the
+   two-flip-flop picture (scratchpad kmap/fsm01.png). She then split the
+   coded table into a Y2 table and a Y1 table correctly by herself (wrote
+   "dd" in one-bit cells), but filled her 2x4 K-map wrongly (1 in column
+   01 in both w rows) and wrote "y2 = y1·w̄" (bar wrong) and a garbled
+   Y1. Gap: transferring a table into a K-map. Taught "the table turned on
+   its side": column w=0 top-to-bottom = map row w=0 left-to-right, same
+   order 00,01,11,10 (picture kmap/fill.png with Y2 as worked example).
+   Also: left side of the equation is capital Y (next state).
+Next: she fills the Y1 map with that rule, groups it (Y1 = w'), then z
+(= y2), then D = Y. Earlier plan for the "01" detector
 from that table, then D = Y, then trainer steps 4-6 + final, written
 tasks 14-17; second full mock; cheat sheet. Task #15 open.
 
