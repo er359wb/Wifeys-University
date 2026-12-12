@@ -196,7 +196,34 @@ afternoon = second mock, Sun evening = cheat sheet; VHDL dropped.
 7. IV: NAND analysis needed a drawn circuit (text form confused her);
    De Morgan right, then wrote (AB)'' as A + B, fixed to AB + AC. XOR3
    minterms 1, 2, 4, 7 right (wrote "midterm" for minterm). Majority with
-   111 -> AB + BC + AC right. BCD >= 5 with don't-cares set next.
+   111 -> AB + BC + AC right. BCD >= 5: map right, first gave AC' (a
+   quad) where an 8-cell group A exists, then A + BD + BC right. Asked
+   whether 6-cell groups are allowed (no: 1/2/4/8, overlap instead).
+
+**Ch6 started (2026-12-12 evening, trainer step 3 onward):**
+1. Asked why B + 0 gives "10" and not "110": the state keeps only the
+   useful tail. Code-lock analogy (code 1-0-1) landed: "so from 11 only
+   the last 1 goes on". Then asked how two digits survive (1010 -> "10"):
+   rule is "longest end that equals a beginning", shown as a table of
+   ends from long to short.
+2. Said arrows from D look like guessing: gave the mechanical 8-row
+   draft "state string + w -> longest end = beginning -> next state".
+   She asked for names: draft table (no official name) -> state diagram
+   -> state table; her teacher's table has Present | Next w=0, w=1 | z.
+3. She redrew the 101 table and diagram (copied, correct; forgot z in
+   the Moore circles). Then "01" detector on her own: 5/6 cells right,
+   C,w=0 -> C fixed to B after a pointer; z in circles.
+4. State assignment (she saw y2 y1 in her teacher's table; slide 6.2.3):
+   first attempt invented 4 states and new arrows; second swapped z
+   between B and C and wrote "A or D"; third correct (00: 01,00,0;
+   01: 01,10,0; 10: 01,00,1) and she redrew the diagram with codes. When
+   reordering rows into K-map order (00,01,11,10) she garbled the values
+   twice (copying from the slide's "11" example). Given the full table
+   with each cell traced to her own diagram; stopped for the day (tired,
+   errors were copying, not logic).
+Next: K-maps for Y2 (= w·y1), Y1 (= w'), z (= y2) for the "01" detector
+from that table, then D = Y, then trainer steps 4-6 + final, written
+tasks 14-17; second full mock; cheat sheet. Task #15 open.
 
 **Trainer version 4 (2026-12-11):** module 2 "Modulo-N counters" (6
 steps: counter basics, T-counter T_n = AND of lower bits, Enable/Clear/
