@@ -245,9 +245,27 @@ afternoon = second mock, Sun evening = cheat sheet; VHDL dropped.
    pictures (no: D, T, JK equations, Review.md CH5) and what the clock
    triangle means (edge-triggered; with bubble = falling edge; camera vs
    mirror analogy): answered falling edge = 1->0 right.
-Status: "01" detector done end to end WITH guidance. Task #15 still open:
-needs one unguided detector. Given next: task 17 ("10" Moore, D FF;
-answer Y2 = w̄·y1, Y1 = w, z = y2), then task 14 (110). Earlier plan for the "01" detector
+Status: "01" detector done end to end WITH guidance.
+7. "10" detector (task 17) as the independent task. She got confused on
+   how to start ("w=0 saves 0?"), asked for a drawing of 10 itself: gave
+   scratchpad fsm/howto01.png (full procedure on 01: beginnings ->
+   glue saved+w -> cut letters from the left until a beginning -> arrows)
+   and fsm/howto10.png (A rows done, B/C rows blank). She asked "where are
+   y2 y1?" (codes come after the letter table). She jumped to the coded
+   table: A and C rows right, B row copied from the "01" detector (01,10);
+   then B,w=0 -> C right, B,w=1 -> 00 then "d?" (d is only for unused
+   code 11): full working given ("11" -> cut one -> "1" = B). Asked if Y2
+   is the same as in "01" (no: own table, own formulas).
+   Then ALONE and correct: Y2/Y1 split tables, K-maps Y2 = y1·w̄, Y1 = w,
+   z = y2 (2x2 map, axes right), circuit (AND(y1, w̄) -> D2, w -> D1,
+   z = y2, clock to both, drew a wire hop). Nits: 3 diagram arrows without
+   w labels; lowercase y on the left of "="; w̄ drawn as a bubble on the W
+   box instead of a NOT gate or a bubble on the AND input.
+Status: K-maps -> D = Y -> circuit is now solid (independent evidence).
+Weak spot: transitions (step 2), especially when the glued string is not
+a beginning (cut ONE letter at a time) and copying rows from a previous
+detector. Task #15 stays open. Sunday 9:00 first: task 14 "110" Moore,
+diagram + table only, unguided; then trainer Ch6 steps 4-6 + final. Earlier plan for the "01" detector
 from that table, then D = Y, then trainer steps 4-6 + final, written
 tasks 14-17; second full mock; cheat sheet. Task #15 open.
 
