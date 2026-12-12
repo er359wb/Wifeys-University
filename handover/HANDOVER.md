@@ -233,8 +233,21 @@ afternoon = second mock, Sun evening = cheat sheet; VHDL dropped.
    its side": column w=0 top-to-bottom = map row w=0 left-to-right, same
    order 00,01,11,10 (picture kmap/fill.png with Y2 as worked example).
    Also: left side of the equation is capital Y (next state).
-Next: she fills the Y1 map with that rule, groups it (Y1 = w'), then z
-(= y2), then D = Y. Earlier plan for the "01" detector
+6. With the rule she filled the Y1 map right (Y1 = w̄), did z on a 2x2
+   map (z = y2; labelled both axes y2). Circuit: first drawing was one
+   box with D, D2, D1 and y2 wired into D2 (y vs Y confusion: small y =
+   Q output, capital Y = D input; D2 = y2 would freeze the state). Gave a
+   template with AND/NOT placed and blanks (kmap/circ01.png): she put z
+   into the AND (z is an output, never an input), then y1 - correct.
+   Trace from 00 with w = 0, 1: step 1 right; step 2 wrong twice (used the
+   old state, then Y1 = 1 for w̄ with w = 1); after the full working she
+   did 10, w=0 -> 01, z = 0 right. Asked whether to learn all flip-flop
+   pictures (no: D, T, JK equations, Review.md CH5) and what the clock
+   triangle means (edge-triggered; with bubble = falling edge; camera vs
+   mirror analogy): answered falling edge = 1->0 right.
+Status: "01" detector done end to end WITH guidance. Task #15 still open:
+needs one unguided detector. Given next: task 17 ("10" Moore, D FF;
+answer Y2 = w̄·y1, Y1 = w, z = y2), then task 14 (110). Earlier plan for the "01" detector
 from that table, then D = Y, then trainer steps 4-6 + final, written
 tasks 14-17; second full mock; cheat sheet. Task #15 open.
 
