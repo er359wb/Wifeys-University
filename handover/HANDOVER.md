@@ -128,8 +128,24 @@ solved only with step-by-step guidance:
    answered 0, then 7 before getting it; then 5, 3 right) and RCO = 1
    only on 9 = carry to tens (43 -> 44, 49 -> 50 right). Then 35 ->
    NAND = 0 -> LDN = 0 -> load 00 right.
-Task 13 (M-input analysis) was set next. Task #13 stays open: none of
-10-12 was independent; a fresh unguided counter task is still needed.
+5. Task 13 (= slide Exercise 2, p.43): the slide's Chinese-textbook
+   pin names (CP, EP/ET, LD-bar, R_D-bar, C -> Y, D0-D3, Q0-Q3) were what
+   lost her; a mapping table to our names fixed it. She found last = 9,
+   slipped once on M = 0 (1101/0100), then got 0010 -> mod 8 and did M = 1
+   (0100 -> mod 6) alone.
+6. Independent task (2026-12-12, counts 1..13): fully correct on her
+   own: chose 74161, NAND of bits 3,2,0, A = 1 (bit order right), mod 13.
+   Errors: CLRN = 0 again (third time), outputs labelled D0-D3 instead
+   of Q, Clock unlabelled. Root of the CLRN error: she read "inside 0" as
+   "the chip works". Fixed with: the inside signal is named after its
+   action (CLR = clear, OE = output enable); step 1 "do I want this action
+   to happen?", step 2 "bubble: happen = 0, not happen = 1"; the
+   upside-down light switch analogy. She then answered OEN wrong once,
+   PRN = 1 and STN = 0 right. Also covered: why clear is not used for
+   modulo-N (asynchronous, slide 5.7.4 + TI datasheet; NAND on CLR would
+   give mod-11 instead of 12), clear always gives 0000 while load takes
+   A-D, and active-low marks (bubble, N, bar, "\", or nothing in VHDL
+   `Clr`). Task #13 closed.
 
 **Trainer version 4 (2026-12-11):** module 2 "Modulo-N counters" (6
 steps: counter basics, T-counter T_n = AND of lower bits, Enable/Clear/
