@@ -168,6 +168,36 @@ solved only with step-by-step guidance:
 Plan changed: Sat = fix 1-6 (Ch1, K-maps, IV), Sun morning = Ch6, Sun
 afternoon = second mock, Sun evening = cheat sheet; VHDL dropped.
 
+**Gap repair after the mock (2026-12-12), all with her own working:**
+1. Hex letters: first answered A-F = 16..11 (reversed), then 10..15
+   right; 25 -> 19 right; 3A.C -> 58.75 done two ways (via binary right;
+   direct method dropped the A·16^0 term, found after a pointer).
+2. Gray: her mock answer was the G->B chain applied to binary. A table
+   "B->G = XOR of neighbours in the given binary; G->B = XOR with the bit
+   just produced" fixed it: 1011 -> 1110 and back to 1011 right.
+3. Signed: slide recipe (7-bit magnitude, sign 1, flip magnitude, +1):
+   -0010110 1's/2's right; -0010000 right; reading 11111111 (2's) first
+   gave -127 (read as S&M), then -1 by her own "subtract 1, then flip"
+   idea (valid; order of steps reversed). -1111111: all three records
+   right but wrote "= -1" at the end (representation vs value again;
+   "кот/cat/Katze" explanation). The teacher's trick she remembered =
+   all ones after flipping (-0): 2's of -0 overflows, carry dropped,
+   one zero in 2's; 4-bit -0 answered right.
+4. BCD/Excess-3: asked whether BCD is Excess-3 (no: digit vs digit+3);
+   25.375 BCD right; 47 -> 0111 1010 right after she doubted writing 10.
+5. D FF edge: camera analogy, check right.
+6. K-maps: Σm(0,2,5,7,8,10,13,15) -> B'D' + BD right; with d she gave a
+   redundant third group, then A'D + CD (valid alternative minimum);
+   AB'+BC'+B'C+A'B by 3-var map -> A'C + BC' + AB' right. Algebra
+   A'D + ABCD: she had seen the answer, so it was walked through, then
+   AB' + A'B'C -> she lost a bar in the last step (BC for B'C), fixed.
+   Asked how a substitution check works; explained per-step and
+   whole-answer checks.
+7. IV: NAND analysis needed a drawn circuit (text form confused her);
+   De Morgan right, then wrote (AB)'' as A + B, fixed to AB + AC. XOR3
+   minterms 1, 2, 4, 7 right (wrote "midterm" for minterm). Majority with
+   111 -> AB + BC + AC right. BCD >= 5 with don't-cares set next.
+
 **Trainer version 4 (2026-12-11):** module 2 "Modulo-N counters" (6
 steps: counter basics, T-counter T_n = AND of lower bits, Enable/Clear/
 Load + 74160 pins, modulo-N design by synchronous load detecting N-1
