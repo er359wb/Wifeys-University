@@ -279,6 +279,28 @@ Status: Moore detector design is solid end to end; transitions OK after
 one worked fallback cell (watch: she stops cutting too early). Mealy not
 covered yet (planned ~20 min in the free hour after the mock).
 Earlier: K-maps -> D = Y -> circuit is now solid (independent evidence).
+
+**Mux/decoder (Sun 2026-12-13, ~14:00-14:45 China), task #16 done:**
+TV-remote analogy for MUX; 2-to-1 checks: twice she named the input (w1,
+w0) but not its value or took s as the value - rule "s = which input,
+answer = that input's value". 4-to-1: s1 is the MSB. "MUX = truth table
+lookup": OR on MUX = 0,1,1,1 right. 3-variable function on 4-to-1 MUX
+(A->s1, B->s0, pairs by AB -> 0/1/C/C'): asked for a picture (scratchpad
+mux/mux3var.png, majority from the slide); then Σm(1,2,6,7) -> C, C', 0, 1
+right after one pointer (had C for the 1,0 pair). Asked whether "MUX
+1-to-4" means 1 input/4 outputs (naming X-to-Y = inputs-to-outputs; that
+would be a DEMUX, not in slides). Decoder: y3 and En = 0 right; function =
+OR of outputs with the minterm numbers: y1, y2, y6, y7 right.
+
+**Trainer version 7: "Пробный экзамен 2"** (module id exam2, same
+sections/weights, NEW numbers: 19.625, 2B.4, -19, -0011010, Gray both
+ways, Excess-3 38, parity; T/F incl. JK toggle, MUX selects, decoder En,
+Moore; K-maps Σm(0,1,2,5,6,7), Σm(0,1,4,5,10,11,14,15), Σm(0,2,8,10,14)+d(6,15),
+consensus AB+A'C+BC; IV with NAND analysis, (A⊕B)C, exactly-one, MUX and
+decoder for Σm(0,3,4,5); V counts 1..6, D=0010 + NAND(QD,QA) = mod 8,
+mod-24; VI Moore "101" and "0110"). All answers verified by a headless run
+(100/100). Drafts stored per module (draft_exam2); results saved to db
+`attempts` with module 'exam2'. Mealy is not in it (not taught yet).
 Weak spot: transitions (step 2), especially when the glued string is not
 a beginning (cut ONE letter at a time) and copying rows from a previous
 detector. Task #15 stays open. Sunday 9:00 first: task 14 "110" Moore,
