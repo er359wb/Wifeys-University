@@ -1,7 +1,7 @@
 # Handover
 
 Last updated: 2026-12-13 evening (mock 2 = 78/100 after regrade, errors
-reviewed; see "Mock 2" under FINAL EXAM. Mealy and cheat sheet still to do).
+reviewed; Mealy done; cheat sheet sent; see "Mock 2" under FINAL EXAM).
 Earlier: 2026-12-11 (trainer module 1 flip-flops done, 13/14;
 see FINAL EXAM. 2026-12-10: final exam review deck received. 2026-12-08: back to Ch4, behavioral verified, structural
 started. 2026-11-21: Lab 2 4-bit adder built and simulated; see
@@ -350,8 +350,27 @@ II 6, III 20, IV 14.4, V 8, VI 9.4). Real errors and the review
    real feedback wires and hops; z drawn through a one-input AND (a plain
    wire is enough).
 Status: Moore design solid incl. 3 flip-flops and d; recurring slips =
-missing bars and stopping the cut early / keeping the wrong end. Next:
-Mealy (~20 min), then cheat sheet.
+missing bars and stopping the cut early / keeping the wrong end.
+She asked whether each flip-flop takes its input from the previous one:
+no, from its own gates, which take w and ALL y (slide 6.1 "internal
+inputs: feedback from flip-flops (present state)"); picture
+fix/fsmgen.png; "previous" only in time.
+
+**Mealy (same evening), task #15 closed:** Moore vs Mealy "11" picture
+(fix/mealy11.png, slides 6.3.1-6.3.2): z on arrows as w/z, states =
+length. She said 3 states for "101" right; "didn't get z" -> rule "z = 1
+only where state + w = the whole sequence" with the "11" glue table; her
+first table had z = 1 copied from the "11" example (B, w=1), fixed to
+C, w=1 after a pointer. Then ALONE and correct: diagram (6 arrows w/z),
+codes, Y2 = y1w̄, Y1 = w, z = y2w (K-map with d), circuit (z = AND of Q2
+and w). Nit: two T-junctions drawn without dots.
+
+**Cheat sheet sent (task #17):** three PNG pages (scratchpad
+cheat/p1-p3.png, HTML sources beside them): I conversions with worked
+examples; II T/F traps, III laws + K-map rules, IV analysis/design/MUX/
+decoder; flip-flop equations, V 74160 recipes, VI design order with
+"101" Moore and Mealy answers. Each page ends with her own recurring
+mistakes. Exam is Monday 2026-12-14: next session = ask how it went.
 
 **Trainer version 4 (2026-12-11):** module 2 "Modulo-N counters" (6
 steps: counter basics, T-counter T_n = AND of lower bits, Enable/Clear/
