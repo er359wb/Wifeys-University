@@ -261,7 +261,24 @@ Status: "01" detector done end to end WITH guidance.
    z = y2, clock to both, drew a wire hop). Nits: 3 diagram arrows without
    w labels; lowercase y on the left of "="; w̄ drawn as a bubble on the W
    box instead of a NOT gate or a bubble on the AND input.
-Status: K-maps -> D = Y -> circuit is now solid (independent evidence).
+8. Sunday 2026-12-13 (~12:50-14:00 China): task 14 "110" Moore. She twice
+   jumped to codes (3-state template from "01"/"10", then 000..110 as if
+   the sequence were a state code; also heard "present state" as "reset
+   state"). Explained: states = beginnings = length + 1 (Moore), codes
+   last (2^n >= states, binary order, extras -> d). Then her coded table:
+   forward steps right, all 4 fallback cells guessed wrong. Worked B+0
+   fully ("10" -> "0" not a beginning -> keep cutting -> "" = A); she then
+   fixed C+1, D+0, D+1 herself. Diagram: 7/8 arrows right (11,w=0 drawn as
+   a self-loop instead of -> 00; fixed after an arrow-by-arrow check).
+   ALONE and right: split tables, K-maps with the table->map row reorder
+   (00,01,10,11 -> 00,01,11,10), Y2 = y2ȳ1 + ȳ2y1w (after pointers: "+"
+   between groups, single cell needs all 3 variables), Y1 = ȳ2ȳ1w + y2y1w
+   + y2ȳ1w̄, z = y2y1, full circuit. Only error: two AND outputs wired
+   together, OR got one input (taught: 3-input OR, never join outputs).
+Status: Moore detector design is solid end to end; transitions OK after
+one worked fallback cell (watch: she stops cutting too early). Mealy not
+covered yet (planned ~20 min in the free hour after the mock).
+Earlier: K-maps -> D = Y -> circuit is now solid (independent evidence).
 Weak spot: transitions (step 2), especially when the glued string is not
 a beginning (cut ONE letter at a time) and copying rows from a previous
 detector. Task #15 stays open. Sunday 9:00 first: task 14 "110" Moore,
