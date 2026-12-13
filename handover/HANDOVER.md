@@ -1,6 +1,8 @@
 # Handover
 
-Last updated: 2026-12-11 (trainer module 1 flip-flops done, 13/14;
+Last updated: 2026-12-13 evening (mock 2 = 78/100 after regrade, errors
+reviewed; see "Mock 2" under FINAL EXAM. Mealy and cheat sheet still to do).
+Earlier: 2026-12-11 (trainer module 1 flip-flops done, 13/14;
 see FINAL EXAM. 2026-12-10: final exam review deck received. 2026-12-08: back to Ch4, behavioral verified, structural
 started. 2026-11-21: Lab 2 4-bit adder built and simulated; see
 Next steps 6. Before that, 2026-11-16: Ch4 VHDL started: entity and dataflow
