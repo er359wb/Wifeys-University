@@ -310,6 +310,49 @@ diagram + table only, unguided; then trainer Ch6 steps 4-6 + final. Earlier plan
 from that table, then D = Y, then trainer steps 4-6 + final, written
 tasks 14-17; second full mock; cheat sheet. Task #15 open.
 
+**Mock 2 (Sun 2026-12-13, done ~17:15 China), db doc 5hxfswmh33yun4tagj3d:**
+trainer score 52.1, but the parser rejects typed words ("not a") and a
+Cyrillic "А", so she sent paper photos; manual regrade **78/100** (I 20.2,
+II 6, III 20, IV 14.4, V 8, VI 9.4). Real errors and the review
+(evening, all fixed with her own answers unless noted):
+1. -19 in 2's typed 11100111 = -25: she read the remainders top-down
+   (19 -> 11001). Re-taught with ±21 (pad zeros LEFT to 7 bits, sign bit,
+   flip magnitude, +1; reverse direction). She then gave 19 = 10011,
+   1's 11101100, 2's 11101101 right; S&M first had 7 digits (dropped the
+   last 1; she said it was a slip and asked to move on). Asked what if the
+   number needs more than 7 bits: range ±127 (2's down to -128), use more
+   bits, or sign + magnitude length when no width is given (slide -111).
+2. T/F "4-to-1 MUX has 2 selects": answered True in review but thought n =
+   number of inputs; fixed (2^n data inputs, n selects).
+3. T/F "A + AB = AB": False, "absorption" right.
+4. NAND analysis: lost the bars (Ā + B + BC); explained double bar vs
+   DeMorgan with a counterexample.
+5. "Exactly one": she had written "idk"; after the "exactly two" worked
+   example she gave m(1,2,4) and A'B'C + A'BC' + AB'C' right.
+6. mod-24 (two 74160): wiring wrong (tens RCO -> units LDN, tens ENT/ENP
+   = 1, T1 on QA, NAND to one LDN, bubbles on CLK). Corrected picture sent
+   (scratchpad fix/mod24.png). She asked about the CLK triangle vs bubble /
+   "CLKn": 74160 is rising edge (slide VHDL `rising_edge(clk)`), N suffix =
+   active low = bubble (LDN, CLRN), CLK has none.
+7. VI "101": only row D wrong (stopped cutting at "010"); redid it,
+   K-map: one cell transposed (table row 01, w=0 put in map row w=1), then
+   Y2 = y1w' + y2y1'w right after one pointer. Asked how to draw feedback:
+   slide 6.2.5 draws Q/Q̄ wires back; picture fix/det101wires.png.
+8. VI "0110": redid the table, 9/10 right; D·1 she took the LEFT part
+   "011" of "0111" (kept the prefix instead of cutting to the end); then
+   got A. Then full design ALONE: 5 states -> 3 flip-flops (asked why "6
+   states" - my separate example confused her), Y3/Y2/Y1 tables and maps
+   right but without the d rows (101,110,111); after "add d" (slide 6.2.3
+   `11 | dd | dd | d`): Y3 = y2y1w', Y2 = y2'y1w + y2y1'w + y3w right;
+   Y1 written y2w' + y2y1' twice - bar missing on y2 in the corner group
+   (columns 00/10), full fix given after the second miss; z map had d on
+   011 (= state D) instead of 101, fixed -> z = y3. Circuit drawn with
+   real feedback wires and hops; z drawn through a one-input AND (a plain
+   wire is enough).
+Status: Moore design solid incl. 3 flip-flops and d; recurring slips =
+missing bars and stopping the cut early / keeping the wrong end. Next:
+Mealy (~20 min), then cheat sheet.
+
 **Trainer version 4 (2026-12-11):** module 2 "Modulo-N counters" (6
 steps: counter basics, T-counter T_n = AND of lower bits, Enable/Clear/
 Load + 74160 pins, modulo-N design by synchronous load detecting N-1
