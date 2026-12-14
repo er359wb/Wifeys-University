@@ -99,6 +99,15 @@ destructor**, constructors with member initializer lists, six `main` checks (inc
 destruction order ("complete and show me"). What was built on 2026-11-26 (`Bank_opendate*.cpp`, tutor-written,
 in the scratchpad only) is a smaller earlier version and does not meet this sheet. Deadline not known; ask her.
 
+**2026-12-14: the exam is on Thursday (2026-12-17), by her words "I have only three days".** She started
+sending photos of a **previous exam paper** shown in class (`curriculum/Practice_paper_single_choice_photo.md`;
+single choice, 14 questions of 2 points, then presumably other parts). Questions 4 and 5 are on **public,
+protected and private inheritance and the default for a `class`**, which have not been taught to her yet.
+Open threads she left behind in December classes: bank `main` with blocks (step 7), the `Point` class for the
+shapes task, the two-array template `add` and the C-string overload, and unanswered multiple-choice questions on
+`Animal` (pure virtual), `maxOf` (template) and the three on the new paper. She is receiving photos from class
+without a message; treat each as "teach and test this".
+
 **Fraction, what each piece cost her (so the next session aims at the real gaps):**
 
 | Piece | What went wrong, in order | What fixed it |
