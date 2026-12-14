@@ -100,7 +100,9 @@ destruction order ("complete and show me"). What was built on 2026-11-26 (`Bank_
 in the scratchpad only) is a smaller earlier version and does not meet this sheet. Deadline not known; ask her.
 
 **2026-12-14: the exam is on Thursday (2026-12-17) at 13:30, by her words "I have only three days".** She
-thinks the paper is 10 single-choice questions (20 points), then write-out-the-result and fill-in-the-blanks, then write code (points of parts 2 and 3 unknown). She started
+thinks the paper is 10 single-choice questions (20 points), then write-out-the-result and fill-in-the-blanks, then write code (points of parts 2 and 3 unknown).
+She also sent `curriculum/Mid.pdf`, the **Mid-Term Quiz (2026-11-17)**: it shows the four-part format exactly
+(choices, write out the running result, fill in the blank, programming) with the answers checked in `Mid.md`. She started
 sending photos of a **previous exam paper** shown in class (`curriculum/Practice_paper_single_choice_photo.md`;
 single choice, 14 questions of 2 points, then presumably other parts). Questions 4 and 5 are on **public,
 protected and private inheritance and the default for a `class`**, which have not been taught to her yet.
