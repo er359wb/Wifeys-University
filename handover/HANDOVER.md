@@ -371,6 +371,12 @@ examples; II T/F traps, III laws + K-map rules, IV analysis/design/MUX/
 decoder; flip-flop equations, V 74160 recipes, VI design order with
 "101" Moore and Mealy answers. Each page ends with her own recurring
 mistakes. Exam is Monday 2026-12-14: next session = ask how it went.
+Exam morning (2026-12-14) she asked: is VHDL on the exam (Review lists
+CH4, but no VHDL section in the score table -> at most T/F or fill-in);
+what "expressions for edge-triggered flip-flops" means (characteristic
+equations, JK derived by K-map); how to draw them (T/JK built from a D
+flip-flop + AND/OR, picture fix/ffbuild.png); then asked for a CH4 page
+per Review -> cheat/p4.png (file parts, half/full adder, D FF, upcount).
 
 **Trainer version 4 (2026-12-11):** module 2 "Modulo-N counters" (6
 steps: counter basics, T-counter T_n = AND of lower bits, Enable/Clear/
