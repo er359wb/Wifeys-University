@@ -421,8 +421,10 @@ needed content). Checked every readable item by computation:
   Y2=y2'y1w+y2y1'+y3w, Y1=y3'y2'y1'w+y2y1'w', z=y3 -- all verified.
 - Unclear: "2) 01101011" (2's of -1011011 is 10100101; 01101011 is the
   2's of 10010101 -- asked her what 2) was). T/F B'C+ABCD = B'C+ACD is
-  TRUE (ACD = ABCD+AB'CD, AB'CD absorbed by B'C); draft page 1 marks
-  it T, page 2 writes "not equal". -10011 was done in 6 bits; she confirmed
+  TRUE (ACD = ABCD+AB'CD, AB'CD absorbed by B'C); she answered
+  FALSE on the exam (lost that item). Her own test A=1,B=0,C=1,D=1
+  gave "1+0 = 1+1"; she likely compared the terms instead of the OR
+  totals (both are 1). Explained once after the exam. -10011 was done in 6 bits; she confirmed
   the task gave no bit width, so 6 bits is correct.
 - No official score yet.
 
