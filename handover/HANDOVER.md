@@ -426,7 +426,8 @@ needed content). Checked every readable item by computation:
   gave "1+0 = 1+1"; she likely compared the terms instead of the OR
   totals (both are 1). Explained once after the exam. -10011 was done in 6 bits; she confirmed
   the task gave no bit width, so 6 bits is correct.
-- No official score yet.
+- No official score yet. My estimate from the draft: about 85-95/100
+  (only what the draft shows; unseen items could change it).
 
 ## Progress so far
 
