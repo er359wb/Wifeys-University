@@ -1,7 +1,8 @@
 # Handover
 
-Last updated: 2026-12-13 evening (mock 2 = 78/100 after regrade, errors
-reviewed; Mealy done; cheat sheet sent; see "Mock 2" under FINAL EXAM).
+Last updated: 2026-12-14 (final exam WRITTEN; her scratch draft reviewed,
+see "Exam draft review" under FINAL EXAM). Before: 2026-12-13 evening
+(mock 2 = 78/100 after regrade; Mealy done; cheat sheet sent).
 Earlier: 2026-12-11 (trainer module 1 flip-flops done, 13/14;
 see FINAL EXAM. 2026-12-10: final exam review deck received. 2026-12-08: back to Ch4, behavioral verified, structural
 started. 2026-11-21: Lab 2 4-bit adder built and simulated; see
@@ -406,6 +407,25 @@ converters); V = Ch5 5.7 (needs flip-flops 5.2-5.6 first); VI = Ch6;
 I/II = any chapter. Not yet taught: mux/decoders/converters, Ch5
 beyond 5.1, all of Ch6.
 
+### Exam draft review (2026-12-14, after the exam)
+
+She sent 2 photos of her scratch paper (not committed; contains no
+needed content). Checked every readable item by computation:
+- Correct: 183.375 = 10110111.011 = 267.3 (oct) = B7.6 (hex);
+  1's of -1011011 = 10100100; -10011 in 6 bits 110011/101100/101101;
+  Gray 11011010 <-> 10110111 both ways; Excess-3 (2,7,8 -> 5,10,11;
+  6,2,5 -> 9,5,8); K-maps A'+BC'+B'C, A'+B', A'C+AB (BC redundant),
+  B', D (with d); NAND analysis AB+CD; decoder minterms 3,5,6;
+  mod-24 with two 74160s, detect 23 (0010 0011) -> NAND -> load.
+- Moore "1101" (overlap): table, encoding A..E = 000..100, Y3=y2y1w,
+  Y2=y2'y1w+y2y1'+y3w, Y1=y3'y2'y1'w+y2y1'w', z=y3 -- all verified.
+- Unclear: "2) 01101011" (2's of -1011011 is 10100101; 01101011 is the
+  2's of 10010101 -- asked her what 2) was). T/F B'C+ABCD = B'C+ACD is
+  TRUE (ACD = ABCD+AB'CD, AB'CD absorbed by B'C); draft page 1 marks
+  it T, page 2 writes "not equal". -10011 was done in 6 bits; if the
+  task demanded 8 bits it needed zero padding.
+- No official score yet.
+
 ## Progress so far
 
 Curriculum in place: `curriculum/slides/` (6 decks, each with a `.md`
@@ -799,8 +819,9 @@ mixed mock and a one-page formula sheet before Monday.
    cell in the s map). Ripple-carry check questions were not answered.
    Not done: multiplexers, decoders, code converters (she did not know
    whether they are examined).
-4. **After the exam:** ask how it went and what was on it, then re-plan
-   from her answer.
+4. **After the exam (written 2026-12-14):** draft reviewed (see "Exam
+   draft review"). Waiting for her answer on what item 2) was, and for
+   the official result; re-plan from there.
 5. **Lab 1 (adders), report due Nov 10.** Teacher requires half adder
    (VHDL) + full adder built from two half adders + OR2 (BDF schematic),
    and a full-adder simulation; the DE10-Lite board is not required.
