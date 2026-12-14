@@ -422,8 +422,8 @@ needed content). Checked every readable item by computation:
 - Unclear: "2) 01101011" (2's of -1011011 is 10100101; 01101011 is the
   2's of 10010101 -- asked her what 2) was). T/F B'C+ABCD = B'C+ACD is
   TRUE (ACD = ABCD+AB'CD, AB'CD absorbed by B'C); draft page 1 marks
-  it T, page 2 writes "not equal". -10011 was done in 6 bits; if the
-  task demanded 8 bits it needed zero padding.
+  it T, page 2 writes "not equal". -10011 was done in 6 bits; she confirmed
+  the task gave no bit width, so 6 bits is correct.
 - No official score yet.
 
 ## Progress so far
