@@ -125,6 +125,16 @@ overload, class template) built and checked in the session scratchpad, sent to h
 Her answers in this stretch: almost none to the multiple-choice and trace questions I posed on 12-14 and 12-15, so
 her actual level on the paper's topics is unmeasured.
 
+**2026-12-15, a Part I quiz page for her** (an artifact, link lives nowhere else):
+https://claude.ai/artifact/EyQmV7ANgnmb6HqNf5mow6 . 136 multiple-choice questions in 12 topics (classes, constructors,
+copy constructor, destructor, this/const/overloading, operators, inheritance, polymorphism, templates, linked list,
+what-does-it-print, miscellaneous), written by me and **each answer checked by compiling or running the code (167 checks,
+all pass)**, with a Russian explanation per question. She picks an answer, writes why in her own words, then sees the
+explanation and rates herself "understood / not quite". Her answers and reasons are stored in the page's database
+(collection `answers`, one document per question: `picked`, `right`, `correct`, `why`, `understood`, `tries`); read them with
+the `ArtifactData` tool (`list` on collection `answers`) to see which topics are weak and what she writes as reasons. The
+question bank itself is the published file `bank.json` of that artifact (answers shuffled at build time).
+
 **Fraction, what each piece cost her (so the next session aims at the real gaps):**
 
 | Piece | What went wrong, in order | What fixed it |
