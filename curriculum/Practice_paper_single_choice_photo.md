@@ -207,3 +207,41 @@ versus `new A[6]`, the return type and parameters of `operator<<`, the member pr
 operators, the dummy `int` of postfix `++`, abstract classes, function-template syntax, and function templates
 overloaded with an ordinary function (which one is chosen). A class template with a non-type parameter
 (`template<typename T, int Size>`) is also there (question 14).
+
+## What the teacher said while going through this paper
+
+Source: a text summary of a one-hour class recording (14 December), pasted by the student. It is a machine summary
+with translated parts, so wording is approximate; only the exam-relevant points are kept here, and none of the
+chat about other subjects. These are the teacher's remarks, not checked answers; each was also compiled above.
+
+- **Question 1:** which constructor is called depends on the arguments (no argument calls the default constructor;
+  a double calls the double one; `c = a` style initialisation needs a copy constructor).
+- **Destructors:** a destructor is called for an object made with `new` only when it is `delete`d, and for an
+  ordinary object when it goes out of scope. "This is important for the write-out-the-result questions", and
+  "if I define a destructor, please notice it; it is always ignored when you trace the program".
+- **Access:** `protected` is private for outside code but public for derived classes. Private inheritance makes
+  everything inherited private whatever its label; with no specifier a `class` inherits privately.
+- **Order:** base constructor, then derived constructor; destruction is the reverse. **If the class has object members,
+  they are built before the class's own constructor body**: the base's object members, then the base constructor,
+  then the derived class's object members, then the derived constructor. Destruction is exactly reversed.
+- **Virtual destructor:** with `Animal* ptr = new Dog; delete ptr;` and constructors printing 2 (Animal) and 1 (Dog),
+  destructors printing 2 and 1: without `virtual` on the base destructor the output is `2 1 2`; with `virtual` it is
+  `2 1 1 2`.
+- **Pure virtual and abstract classes:** only a virtual function can be `= 0`; a class with one cannot be instantiated;
+  a derived class inherits the pure virtual function and is abstract too unless it implements it. Only constructors
+  and destructors are not inherited.
+- **Compile error versus runtime exception:** a compilation error stops at compile; a runtime exception happens
+  when the program that compiled runs.
+- **Templates:** option B of the template question has no return type; the first line is `template <class T>`.
+  **The last programming question of the final is about a class template; "at least write one statement and you
+  get 1 point"** (the first line `template <class T>`).
+- **Fraction blanks:** the constructor body `numerator = num; denominator = den;` (a denominator check was suggested),
+  `friend istream& operator>>(istream&, Fraction&)` is not const because it assigns into the object, while `<<` takes
+  `const Fraction&`; prefix `++` returns `*this`; postfix `++` takes an unnamed `int`, saves `Fraction temp = *this;`,
+  increments and returns `temp`; the copy constructor `Fraction(const Fraction& other)`; the input operator uses a
+  do-while that re-reads the denominator `while (f.denominator == 0)`.
+- **Linked list:** "in the final exam the linked list is always a list with a head node": `head` points to the head
+  node and `head->getNext()` is the first node. For inserting into a sorted list: `p = head->getNext();`, loop
+  `while (p != NULL && p->getData() < d) { q = p; p = p->getNext(); }`, then create `new Node(d)` and link it
+  between `q` and `p`. ("q" starts at the head node, which the summary does not state.)
+- The teacher also said that if the problems covered that day are done, the exam will be fine.
