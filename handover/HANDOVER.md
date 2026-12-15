@@ -116,6 +116,15 @@ shapes task, the two-array template `add` and the C-string overload, and unanswe
 `Animal` (pure virtual), `maxOf` (template) and the three on the new paper. She is receiving photos from class
 without a message; treat each as "teach and test this".
 
+**2026-12-15:** she says the class has **covered abstract classes and polymorphism** (consistent with the shapes
+homework and the previous exam paper). She also sent `curriculum/Practice_on_class_Template_1.docx` (a `vector<T>` class
+template practice; the teacher said the final's last programming question is about a class template) with a compiled
+reference solution in its `.md`, and a code kit of eight memorize-by-heart patterns (class and operators, inheritance with
+object members, virtual and pure virtual, head-node linked list, a class that owns `new` memory, function template with an
+overload, class template) built and checked in the session scratchpad, sent to her as a file and not committed.
+Her answers in this stretch: almost none to the multiple-choice and trace questions I posed on 12-14 and 12-15, so
+her actual level on the paper's topics is unmeasured.
+
 **Fraction, what each piece cost her (so the next session aims at the real gaps):**
 
 | Piece | What went wrong, in order | What fixed it |
