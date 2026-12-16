@@ -22,7 +22,9 @@ hand instead. See CLAUDE.md's "Repo navigation map" section.
     ├── Chapter 23宽版.pdf / .md           — Electric Potential, full deck (144 slides)
     ├── Chapter 23宽版1009 (1).pdf / .md   — Electric Potential, short copy = slides 1–37 of the full deck
     ├── Chapter_24.pdf / .md              — Chapter 24 (Capacitance) TEST paper, 18 multiple-choice questions, blank
-    └── Chapter 24宽版.pdf / .md           — Capacitance and Dielectrics, slides (136 slides)
+    ├── Chapter 24宽版.pdf / .md           — Capacitance and Dielectrics, slides (136 slides)
+    └── Exp15_Electro-optic_effect_of_liquid_crystal.pdf / .md — physics EXPERIMENTS course:
+                                             lab 15, liquid crystal electro-optic effect (19 slides)
 ```
 
 ## Navigation paths
@@ -46,6 +48,11 @@ hand instead. See CLAUDE.md's "Repo navigation map" section.
   24.1–24.4 only). Ch 24 also has a test paper (`Chapter_24.md`; its 3
   circuit figures are described in words, and no answers are stored there).
   The Ch 24 slides end with problems 24.59 and 24.71.
+
+- Physics experiments (lab) course: a separate course from the lecture
+  slides. Lab handouts sit in `curriculum/` with an `Exp` prefix. Exp 15
+  (liquid crystal) is her lab for 2026-12-16. Its cover slide's institution
+  banner was removed before committing.
 
 ## Maintenance
 

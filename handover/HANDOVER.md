@@ -1,6 +1,6 @@
 # Handover
 
-Last updated: 2026-11-12 (exam eve; Ch 23 reviewed, Ch 24 partly, checklist given).
+Last updated: 2026-12-16 (new: physics EXPERIMENTS course, Exp 15 liquid crystal).
 
 Push every update to BOTH `physics-tutoring` (the branch other sessions
 read) and the session's working branch.
@@ -172,6 +172,18 @@ fewer check rounds, exam-style checks, focus on formulas and common traps.
 - The `.md` companions flag slide typos (`[slide typo: ...]`), each checked
   by recalculation. Watch for them if she's confused by a number on a slide.
 
+### Physics experiments (lab) course — started 2026-12-16
+
+- A separate course from the Ch 21–24 lectures. She said this session is
+  for physics experiments and wasn't sure whether it connects to the
+  lecture chapters.
+- 2026-12-16: `curriculum/Exp15_Electro-optic_effect_of_liquid_crystal.pdf`
+  (+ `.md`), her lab for that day. Links to the lectures: the LC molecule as
+  an electric dipole turned by the field (21.7, τ = pE sin φ); the cell as
+  parallel plates, E = V/d (Ch 23/24). Main new content is optics she has
+  not had: polarized light, polarizers, transmittance, contrast ratio, plus
+  oscilloscope rise/fall time. Teaching status: see Next steps.
+
 ## Learner profile
 
 - **Language:** writes in Russian (sometimes answers in short English).
@@ -253,6 +265,13 @@ the prefix/powers-of-ten gap suggests math basics may need short refreshers.
 
 ## Next steps
 
+0. Exp 15 (liquid crystal), lab on 2026-12-16: teach in order: overview
+   and link to Ch 21–24 → polarized light and polarizers → TN cell (twist
+   rotates polarization; voltage aligns dipoles → dark) → T–U curve,
+   threshold (T = 90%) and turn-off (T = 10%) voltage, Table I → response
+   time on the oscilloscope → viewing angle, D = T_max/T_min, Table II →
+   dot-matrix display → the 3 thinking questions. Exam result of 11-13
+   still not asked.
 1. Exam on 2026-11-13. After it: ask how it went and which question types were hard, then continue in curriculum order (Ch 25 onward) or revisit what the exam exposed.
    vector form → charge in a uniform field (a = qE/m + kinematics; needed
    for homework 21.33) → independent exercise. Then 21.5 onward in
