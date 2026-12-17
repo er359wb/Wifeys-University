@@ -21,7 +21,8 @@ hand instead. See CLAUDE.md's "Repo navigation map" section.
 ├── handover/
 │   ├── HANDOVER.md         — live progress record, updated after every session
 │   ├── MIDTERM_BRIEF.md    — self-contained summary for handing to another AI tutor (2026-11-17)
-│   └── KIT_EXERCISES.md    — from-scratch exercises for the eight code-kit patterns plus nine semester tasks (2026-12-17)
+│   ├── KIT_EXERCISES.md    — from-scratch exercises for the eight code-kit patterns plus nine semester tasks (2026-12-17)
+│   └── KIT_SOLUTIONS.md    — compiled reference solutions to the nine semester tasks B1-B9 (2026-12-17)
 ├── navigation/
 │   └── NAVIGATION.md       — this file
 ├── curriculum/             — course worksheets, the syllabus and the goal
