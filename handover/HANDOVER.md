@@ -1,6 +1,6 @@
 # HANDOVER — C++ Tutoring
 
-**Last updated:** 2026-09-08 (Tuesday evening)
+**Last updated:** 2026-12-20 (course design project received)
 **Exam:** Friday 11 September 2026 — **3 days out**
 
 > Date correction: earlier versions of this file said "Sunday 6 September,
@@ -16,6 +16,24 @@
 ---
 
 ## 1. Where things actually stand
+
+### Course design project — received 2026-12-20 (the live task)
+
+`curriculum/Program_Designing_Course_2026.md`. Two programs: **Q1** a polymorphic `Course`
+hierarchy (Theory/Lab/Seminar) stored as `Course*` in one linked list `Schedule` with add, drop,
+show, GPA and a menu `main`; **Q2** a `Set<T>` class template on a sorted dynamic array with deep
+copy, `ensureCapacity`, binary search, insert/remove with shifting, and `+`/`*`/`-` by two-pointer
+scan. Then a check in person (she must explain her code; book 2 days ahead; **deadline 2027-01-12,
+no second chance if she misses her slot**) and a printed report per question (analysis, run
+screenshots per function, code with explanation, what she learned, full source), collected
+**before 2027-01-15**. No `nullptr`/`override`. The 2026-12-17 exam result is not reported.
+
+She asked only how long it will take. Estimate given (~27 hours: Q1 ~9, Q2 ~11, report ~5, check
+rehearsal ~2), built per function from what she has and has not written before (see the evidence
+tables below). New to her in this project: deleting a linked-list node, a menu with `switch`,
+deep copy, binary search, the two-pointer merge, the friend-template `<<` syntax. A private
+compiled reference exists only in the session scratchpad (148 + 176 lines) and is not committed:
+she wants to try first. Teach it piece by piece in her own files.
 
 ### New semester — classes and constructors (from 2026-09-21)
 
