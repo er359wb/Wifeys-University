@@ -1,6 +1,6 @@
 # HANDOVER — C++ Tutoring
 
-**Last updated:** 2026-12-20 (course design project received)
+**Last updated:** 2026-12-21 (course design project, Q1 steps 1 and 4 done; virtual understood)
 **Exam:** Friday 11 September 2026 — **3 days out**
 
 > Date correction: earlier versions of this file said "Sunday 6 September,
@@ -34,6 +34,28 @@ tables below). New to her in this project: deleting a linked-list node, a menu w
 deep copy, binary search, the two-pointer merge, the friend-template `<<` syntax. A private
 compiled reference exists only in the session scratchpad (148 + 176 lines) and is not committed:
 she wants to try first. Teach it piece by piece in her own files.
+
+Q1 order agreed (classes first, because the list functions call `getId`/`display`/`calcTotalScore`):
+(1) `Course` bodies, (2) `TheoryCourse` + first run, (3) Lab/Seminar, (4) `operator<<`, (5) `Node`,
+`Schedule()`, (6) `addCourse` + `showAll`, (7) `calcGPA`, (8) `dropCourse`, (9) menu `main`.
+
+**2026-12-21 progress.** Steps 1 and 4 done by her and verified by compiling and running: constructor
+(assignments in the body rather than an initializer list; valid, kept), `getId`, `getCredit`, and
+`operator<<` calling `c.display()`. She did not know why `getId` cannot `return i;` (scope of
+parameters); explained with the compiler error, not yet re-checked. Not yet asked back: why
+`operator<<` has no `Course::` (friend, not a member). Next: step 2, `TheoryCourse` (the derived
+constructor needs `: Course(i, n, c)` in the list, since `Course` has no default constructor).
+
+**`virtual`, the long-standing weak spot, went from inverted to 12/12 on 2026-12-21.** First answer
+had it backwards (with virtual = base version). Two separate gaps, found from her wrong cells:
+(a) she read "without virtual" as "always the base" instead of "the written type", and (b) she did not
+see that a `const Shape& s` parameter *is* the caller's object. Also, she did not know what "without
+virtual" literally meant (same program, one word deleted) until shown the two lines side by side.
+What fixed it: a three-step procedure filled in as table columns per call: **1. written type,
+2. real object (for a `&` parameter, whatever was passed in), 3. virtual in the base? yes -> 2, no -> 1.**
+On a fresh `Vehicle`/`Car` check (direct call, base reference, function taking `const Vehicle&`) she
+filled all four columns of all three calls correctly. One correct check, not yet retested later:
+recheck when the list calls `p->data->display()` through `Course*` (same rule with a pointer).
 
 ### New semester — classes and constructors (from 2026-09-21)
 
@@ -717,6 +739,15 @@ exercise). Less frequent now, but was the dominant error early on.
 - When she says "I don't understand how to read this", walk the **same example line by line in numbered steps**
   on a different example, then re-ask the original. Telling her what something is *like* (e.g. `virtual` "like
   const") did not help her; what it *does* mechanically did.
+
+### Added 2026-12-21
+
+- A **with / without comparison table** of outputs did not teach her `virtual`: she read it back
+  inverted. A **procedure with one column per step** (written type, real object, then the answer) did,
+  on the next try. Same lesson as recursion: give "how to decide", not "what the results look like".
+- Wrong cells are diagnostic: each of her two wrong cells came from a different missing idea. Name
+  each gap separately rather than re-explaining the whole topic.
+- She writes in English in this project; answers in English have worked fine.
 
 ## 4. Exam format (from her, not written in any document)
 
