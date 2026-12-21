@@ -1,6 +1,6 @@
 # HANDOVER — C++ Tutoring
 
-**Last updated:** 2026-12-21 (course design project, Q1 steps 1 and 4 done; virtual understood)
+**Last updated:** 2026-12-21 (course design project, Q1 steps 1-4 done)
 **Exam:** Friday 11 September 2026 — **3 days out**
 
 > Date correction: earlier versions of this file said "Sunday 6 September,
@@ -43,8 +43,22 @@ Q1 order agreed (classes first, because the list functions call `getId`/`display
 (assignments in the body rather than an initializer list; valid, kept), `getId`, `getCredit`, and
 `operator<<` calling `c.display()`. She did not know why `getId` cannot `return i;` (scope of
 parameters); explained with the compiler error, not yet re-checked. Not yet asked back: why
-`operator<<` has no `Course::` (friend, not a member). Next: step 2, `TheoryCourse` (the derived
-constructor needs `: Course(i, n, c)` in the list, since `Course` has no default constructor).
+`operator<<` has no `Course::` (friend, not a member).
+
+Steps 2 and 3 done the same day: all three derived classes are hers and verified (80/90 -> 86,
+70/80 -> 75, 90/60 -> 69), and all three print correctly through `Course*` with her `operator<<`.
+Costs on the way: the derived constructor first assigned `id`/`name`/`credit` in the body (error
+`no matching function for call to 'Course::Course()'`), then wrote the base call **with types**
+(`: Course(const string& i, ...)`), i.e. call vs declaration; fixed by the table "first line of a
+function = types and names; a call = names only", using her own `gcd(a, b)`. `\n` outside quotes;
+`calcTotalScore` without `()`; a `....` line pasted from the sheet's `Node` broke the build. She asked
+why `experiment = e;` is needed: answered with lifetime (constructor runs once, `e` dies at its `}`,
+later functions read the member). Trace-table check: key point right, but said `b.experiment` existed
+after line 1 (objects exist only from their own declaration line). She works in **Visual Studio**,
+not Dev-C++; she hit Overtype mode (Insert key) and the "cannot find .exe" box (build had failed).
+Her own laptop run and the 70/50 hand calculation for Theory were never reported. Her labels are
+inconsistent (`TheoryCourse:`, `Lab Course:`, `seminar Course:`), cosmetic. Next: step 5, `Node` and
+`Schedule()`.
 
 **`virtual`, the long-standing weak spot, went from inverted to 12/12 on 2026-12-21.** First answer
 had it backwards (with virtual = base version). Two separate gaps, found from her wrong cells:
