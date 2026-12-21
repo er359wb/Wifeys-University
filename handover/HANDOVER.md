@@ -1,6 +1,6 @@
 # HANDOVER — C++ Tutoring
 
-**Last updated:** 2026-12-21 (course design project, Q1 steps 1-4 done)
+**Last updated:** 2026-12-21 (course design project, Q1 steps 1-5 done)
 **Exam:** Friday 11 September 2026 — **3 days out**
 
 > Date correction: earlier versions of this file said "Sunday 6 September,
@@ -57,8 +57,28 @@ later functions read the member). Trace-table check: key point right, but said `
 after line 1 (objects exist only from their own declaration line). She works in **Visual Studio**,
 not Dev-C++; she hit Overtype mode (Insert key) and the "cannot find .exe" box (build had failed).
 Her own laptop run and the 70/50 hand calculation for Theory were never reported. Her labels are
-inconsistent (`TheoryCourse:`, `Lab Course:`, `seminar Course:`), cosmetic. Next: step 5, `Node` and
-`Schedule()`.
+inconsistent (`TheoryCourse:`, `Lab Course:`, `seminar Course:`), cosmetic.
+
+Step 5 done the same day and **run on her own laptop** (7 course lines then `1`). On the way:
+- **Head-node reading.** First thought `head->data` was the first course (her November model again). After
+  the correction she over-generalised it and twice read the *first* course's data while standing in
+  Box 2; she said herself the correction made her drop her own correct per-box idea. Fixed by a
+  one-box-at-a-time table (Box 1/2/3/H -> data): 4/4. Walking with `->next`: 7/7. **When correcting
+  one case, say explicitly which part of her idea stays right.**
+- **Direction of `=` is a real gap, not a slip.** `n = next;` in the `Node` constructor, then three
+  wrong `Schedule()` lines: `Node* p = head;` (the walker template, recurring mistake #8),
+  `new Node(data) = head;`, `new Node(Course* d, Node* n) -> head;` (types in a call again, and the
+  drawing's arrow written as code `->`). She reads `=` as "is" (symmetric, as in maths). What worked:
+  `x = 5` vs `5 = x` compiled side by side; "is the left side a declared name?"; read `=` aloud as
+  "gets a copy of"; a 4-option choice (she picked A, the reversed one, then accepted B after seeing all
+  four compiled). `a=3; b=7; a=b; b=10;` answered correctly (7, 10), so "copy, not is" landed on ints.
+  **Recheck the direction on pointers in step 6** (`p = p->next`, `prev->next = ...`).
+- Visual Studio on Windows 11: the built `.exe` was blocked by "An Application Control policy has
+  blocked this file" (Smart App Control, not Copilot as she thought). Told her it must be off to run
+  her programs and that Microsoft says it cannot be turned back on without resetting Windows; it ran
+  afterwards. Her Theory label is now `Theory Course:`.
+
+Next: step 6, `addCourse` (sorted by ID) + `showAll`.
 
 **`virtual`, the long-standing weak spot, went from inverted to 12/12 on 2026-12-21.** First answer
 had it backwards (with virtual = base version). Two separate gaps, found from her wrong cells:
