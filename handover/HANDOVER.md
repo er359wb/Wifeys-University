@@ -1,6 +1,6 @@
 # HANDOVER — C++ Tutoring
 
-**Last updated:** 2026-12-21 (course design project, Q1 steps 1-5 done)
+**Last updated:** 2026-12-21 (course design project, Q1 to addCourse; resume at showAll)
 **Exam:** Friday 11 September 2026 — **3 days out**
 
 > Date correction: earlier versions of this file said "Sunday 6 September,
@@ -78,7 +78,24 @@ Step 5 done the same day and **run on her own laptop** (7 course lines then `1`)
   her programs and that Microsoft says it cannot be turned back on without resetting Windows; it ran
   afterwards. Her Theory label is now `Theory Course:`.
 
-Next: step 6, `addCourse` (sorted by ID) + `showAll`.
+**Step 6, `addCourse`: done by her and verified** (six IDs added in scrambled order; empty list,
+new first, new last and middle all come out sorted). Built piece by piece: "ascending" and
+dictionary order of `string` IDs (`"CS99" < "CS101"` is false; test with equal-length IDs); the
+walk-and-compare procedure as a table (yes = keep walking, no = new box goes before this one, NULL =
+at the end); two walkers `prev`/`p` (she wrote both start lines right first time); `&&` with the NULL
+check first (reversed order crashed in a test); body `prev = p; p = p->next;` right first time. Then
+the link line cost three tries: `p->data = c;` (overwrote CS150 and crashed on an empty list; shown by
+running), then the right line `prev->next = new Node(c, p);` but **inside the loop and with the whole
+function pasted inside itself** (paste-instead-of-edit again), then correct. She asked "in which part
+do we actually save c" — the answer (the new box's `data`, via her own `Node` constructor) was what
+made the link line make sense. She asked twice whether she may use `getId`/`next`/`data` in
+`Schedule` (yes; `p->data->id` is the one that is refused, shown with the compiler).
+
+**Stopped 2026-12-21 mid step 6 because she was tired.** Resume with **`showAll`**: already explained
+(start at `head->next`, `while (p != NULL)`, print `*p->data` then move; the sheet's `p->data` prints an
+address; the class says `showall` but test (3) says `showAll`, so pick one spelling everywhere) and a
+test `main` adding Seminar CS103, Theory CS101, Lab CS102 out of order was given. Then step 7 `calcGPA`.
+Time: about 2¼ h for steps 1-4 (predicted 2 h); steps 5 and half of 6 took roughly another 2 h.
 
 **`virtual`, the long-standing weak spot, went from inverted to 12/12 on 2026-12-21.** First answer
 had it backwards (with virtual = base version). Two separate gaps, found from her wrong cells:
