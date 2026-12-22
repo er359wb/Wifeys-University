@@ -1,6 +1,6 @@
 # HANDOVER — C++ Tutoring
 
-**Last updated:** 2026-12-21 (course design project, Q1 to addCourse; resume at showAll)
+**Last updated:** 2026-12-22 (course design project, Q1: dropCourse done; showAll, calcGPA, menu left)
 **Exam:** Friday 11 September 2026 — **3 days out**
 
 > Date correction: earlier versions of this file said "Sunday 6 September,
@@ -96,6 +96,22 @@ made the link line make sense. She asked twice whether she may use `getId`/`next
 address; the class says `showall` but test (3) says `showAll`, so pick one spelling everywhere) and a
 test `main` adding Seminar CS103, Theory CS101, Lab CS102 out of order was given. Then step 7 `calcGPA`.
 Time: about 2¼ h for steps 1-4 (predicted 2 h); steps 5 and half of 6 took roughly another 2 h.
+
+**2026-12-22: she skipped ahead to step 8 and `dropCourse` is done, hers, verified** (drop middle,
+first, last; missing ID returns false; dropping from an empty list returns false; adding after
+emptying works; AddressSanitizer found no invalid access, only the expected end-of-program leaks since
+`Schedule` has no destructor, which the sheet does not require). She reused `addCourse`'s two walkers
+on her own. Costs: `==` where `!=` belongs (the loop condition is "keep walking while"); then the
+`else` copied `addCourse`'s link line (`prev->next = new Node(id, p)`), put `virtual ~Course() {}`
+inside the function, and wrote `delete Node(id, p)`; then `prev->next = prev` (shown printing CS101
+forever); then offered `prev->next->next` (right) and `p->next->next->next` (one step too far, crash).
+She said "I haven't used new anywhere" although `head = new Node(NULL)` and `new Node(c, p)` are her
+lines: she does not recognise `new` in the middle of a line. "How unlink works" was answered with
+before/after pictures and a run that crashes when the box is deleted without unlinking; after that
+she wrote the full `else` correctly. Told to add `virtual ~Course() {}` to `Course` (Figure 1 has it;
+without it g++ warns of undefined behaviour); not confirmed she did.
+
+Q1 still to do: `showAll` (explained 12-21, not written), step 7 `calcGPA`, step 9 menu `main`.
 
 **`virtual`, the long-standing weak spot, went from inverted to 12/12 on 2026-12-21.** First answer
 had it backwards (with virtual = base version). Two separate gaps, found from her wrong cells:
