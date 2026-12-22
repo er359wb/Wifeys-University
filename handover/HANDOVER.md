@@ -1,6 +1,6 @@
 # HANDOVER — C++ Tutoring
 
-**Last updated:** 2026-12-22 (course design project, Q1: dropCourse done; showAll, calcGPA, menu left)
+**Last updated:** 2026-12-22 (course design project, Q1: all Schedule functions done; menu main left)
 **Exam:** Friday 11 September 2026 — **3 days out**
 
 > Date correction: earlier versions of this file said "Sunday 6 September,
@@ -111,7 +111,22 @@ before/after pictures and a run that crashes when the box is deleted without unl
 she wrote the full `else` correctly. Told to add `virtual ~Course() {}` to `Course` (Figure 1 has it;
 without it g++ warns of undefined behaviour); not confirmed she did.
 
-Q1 still to do: `showAll` (explained 12-21, not written), step 7 `calcGPA`, step 9 menu `main`.
+Later on 2026-12-22, `showall` and `calcGPA` also done, hers, run on her laptop / verified.
+`showall`: first `p.display();` (`.` on a pointer, and a box is not a course); fixed to
+`cout << *p->data << endl;` (the sheet's described way, with the missing `*`). Her own test `main`
+first called courses as temporaries and `showall()` without an object. She asked how the list is
+ordered: answered with character codes (digits < capitals < small letters; `"CS99"` sorts after
+`"CS150"`), run through her own `addCourse`. I wrongly told her a third course was above her
+screenshot; her `main` had only added two. `calcGPA` (79.5 for the 3-course test, 0 when empty, 73
+after a drop): costs were a missing `p = p->next` (infinite loop), a single total (477), then
+`p->showall();` because I wrote "the line at the end of your showall loop" (say the line itself),
+then no empty check (`-nan`). "Polymorphically" explained as the three-step rule applied to
+`calcTotalScore`.
+
+**Q1 left: step 9, the menu `main`.** The skeleton (do-while + switch with placeholder cases,
+`Schedule s;` before the loop, braces around cases that declare variables) was explained; not yet
+written. Then the add case (read type, ID, name, credit, two scores; `new` the right class;
+`addCourse`), drop, show, GPA, exit.
 
 **`virtual`, the long-standing weak spot, went from inverted to 12/12 on 2026-12-21.** First answer
 had it backwards (with virtual = base version). Two separate gaps, found from her wrong cells:
