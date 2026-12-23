@@ -12,8 +12,15 @@ hand instead. See CLAUDE.md's "Repo navigation map" section.
 /
 ├── README.md              — subject overview
 ├── CLAUDE.md              — rules for sessions working in this branch
+├── .claude/skills/report-interview/ — skill: writes a report by
+│                            interviewing her (SKILL.md = the loop;
+│                            references/clock_project.md = items and
+│                            key points for the clock project)
 ├── handover/
-│   └── HANDOVER.md        — progress so far, current level, next steps
+│   ├── HANDOVER.md        — progress so far, current level, next steps
+│   └── report_answers_clock.md — clock project report progress log:
+│                            status per item, her answers, accepted
+│                            report text (used by report-interview)
 ├── navigation/
 │   └── NAVIGATION.md      — this file
 ├── curriculum/

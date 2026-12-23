@@ -896,7 +896,12 @@ mixed mock and a one-page formula sheet before Monday.
    one module per step with check questions: big picture -> frequency
    divider (Q5, Q7) -> counter cascade (Q1) -> time correction with
    mux2 + DFF (Q2-4, Q9, Q10) -> hourly chime zdbs (Q6) -> dynamic scan
-   dtsm (Q8) -> report. Nothing taught yet.
+   dtsm (Q8) -> report. Nothing taught yet. At her request (2026-12-23)
+   this runs through the skill `.claude/skills/report-interview`
+   (explain -> ask -> judge -> deeper follow-up -> write the paragraph
+   from her answer). Progress per item lives in
+   `handover/report_answers_clock.md`; continue from its first item
+   that is not ACCEPTED.
 Per CLAUDE.md: nothing above is "done" unless it says verified with her
 own correct answers. Consensus, canonical SOP from a truth table, K-map
 and the circuit-building topic are explicitly not done.
