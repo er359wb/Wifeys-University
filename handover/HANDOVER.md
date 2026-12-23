@@ -1,6 +1,6 @@
 # HANDOVER — C++ Tutoring
 
-**Last updated:** 2026-12-22 (course design project, Q1: all Schedule functions done; menu main left)
+**Last updated:** 2026-12-23 (course design project, Q1: menu main in progress, first full draft reviewed)
 **Exam:** Friday 11 September 2026 — **3 days out**
 
 > Date correction: earlier versions of this file said "Sunday 6 September,
@@ -123,10 +123,26 @@ after a drop): costs were a missing `p = p->next` (infinite loop), a single tota
 then no empty check (`-nan`). "Polymorphically" explained as the three-step rule applied to
 `calcTotalScore`.
 
-**Q1 left: step 9, the menu `main`.** The skeleton (do-while + switch with placeholder cases,
-`Schedule s;` before the loop, braces around cases that declare variables) was explained; not yet
-written. Then the add case (read type, ID, name, credit, two scores; `new` the right class;
-`addCourse`), drop, show, GPA, exit.
+**Q1 left: step 9, the menu `main` (in progress 2026-12-22/23).** She changed `dropCourse` to
+`const string&` so `dropCourse("SC12")` compiles (explained with copy / `&` / `const&` table and runs;
+she then asked whether adding a copy constructor would let her drop `const`: no, shown by test).
+Her `showall` now uses `p->data->display()` and her `display`s end with `endl`. She had **forgotten
+`switch`**: re-taught from scratch with a drink example (if-chain table, break fall-through run,
+`case 1;` error, no strings, braces). She asked how a switch handles three course types: nested
+switch on a type number; she then noticed the scores have different names (answered: constructor
+arguments match by position, prompts differ, so read scores inside each inner case), and that the
+inner `default` only fires after ID/name/credit (answered with a re-ask `do-while`, `||` vs `&&`
+table; told it is optional, not in the sheet). Scope bit her again: she declared `type`, `id`, etc.
+inside the `do { }` and used them after it ("not declared in this scope"); tied to "parameters die at
+`}`". First full menu (2026-12-23) has: missing `}` closing the `do`; `Schedule s;` inside the loop
+(shown: show prints nothing); no `break;` after case 1's inner switch (falls into drop); case 4
+throws away `calcGPA()` and falls into default; no case 5 (default prints "Exit." for any wrong
+number); menu text without a final `\n`. **Ignored three times so far:** inner case 3 still does
+`new SeminarCourse` (should be Lab), `double credit` (should be `int`), and `virtual ~Course() {}`
+still missing. She also never answered two quick checks (which of `f("AB")`/`g("AB")`/`f(name)`/
+`g(name)` compile; the switch fall-through output for n = 1, 3, 5): she skips check questions when
+she has code to send, so ask them again once the code is done. `cin >> name` reads one word only
+(shown breaking on "Programming Design"); offered `getline`, not taken up.
 
 **`virtual`, the long-standing weak spot, went from inverted to 12/12 on 2026-12-21.** First answer
 had it backwards (with virtual = base version). Two separate gaps, found from her wrong cells:
