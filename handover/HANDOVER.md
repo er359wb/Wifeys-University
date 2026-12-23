@@ -1,6 +1,6 @@
 # Handover
 
-Last updated: 2026-12-14 (final exam WRITTEN; her scratch draft reviewed,
+Last updated: 2026-12-23 (course project received, see Next steps 8). Before: 2026-12-14 (final exam WRITTEN; her scratch draft reviewed,
 see "Exam draft review" under FINAL EXAM). Before: 2026-12-13 evening
 (mock 2 = 78/100 after regrade; Mealy done; cheat sheet sent).
 Earlier: 2026-12-11 (trainer module 1 flip-flops done, 13/14;
@@ -881,7 +881,22 @@ mixed mock and a one-page formula sheet before Monday.
    the 59 NAND inputs herself: tens 5 = QC QA, units 9 = QD QA), then the
    report. She also watched an external video on ripple MOD counters and
    proposed 5-bit/6-bit binary counters (correct for binary, but the lab
-   follows the BCD slide design).
+   follows the BCD slide design). DONE 2026-12-10: she derived the 59
+   NAND inputs herself (tens QC QA, units QD QA), built and simulated
+   modulo60 (00-59 -> 00), and the report (docx + pdf, not committed)
+   was delivered.
+8. **Course project: multifunctional digital clock** (received
+   2026-12-23; paper report due 2027-01-03). Requirements and the 10
+   report questions: `curriculum/course_project/About_the_Course_Project.md`.
+   The teacher's sample design (clock.zip) is analysed in
+   `curriculum/course_project/clock_sample_design.md`; the report must
+   explain it and answer the questions, which require opening it in
+   Quartus (old Cyclone EP1C12 device; Quartus 25.1 will ask for a new
+   one). Its cnt24/cnt60 are exactly her Lab 3 counters. Teaching plan,
+   one module per step with check questions: big picture -> frequency
+   divider (Q5, Q7) -> counter cascade (Q1) -> time correction with
+   mux2 + DFF (Q2-4, Q9, Q10) -> hourly chime zdbs (Q6) -> dynamic scan
+   dtsm (Q8) -> report. Nothing taught yet.
 Per CLAUDE.md: nothing above is "done" unless it says verified with her
 own correct answers. Consensus, canonical SOP from a truth table, K-map
 and the circuit-building topic are explicitly not done.

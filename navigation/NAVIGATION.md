@@ -22,6 +22,14 @@ hand instead. See CLAUDE.md's "Repo navigation map" section.
 │   ├── Review.pptx / .md  — teacher's FINAL EXAM scope list per chapter
 │   │                        + question types and score shares (7
 │   │                        slides; read the .md)
+│   ├── course_project/    — digital clock course project (report due
+│   │   │                    2027-01-03)
+│   │   ├── About_the_Course_Project.docx / .md — requirements and the
+│   │   │                    10 report questions (read the .md; docx
+│   │   │                    author metadata blanked for privacy)
+│   │   └── clock_sample_design.md — companion of the teacher's
+│   │                        clock.zip (zip not committed): file list,
+│   │                        wiring of every schematic, all VHDL code
 │   ├── slides/            — 6 lecture decks (PDF), numbered 01-06 =
 │   │                        study order (units 1-6). Each PDF has a
 │   │                        same-name .md companion (e.g.
