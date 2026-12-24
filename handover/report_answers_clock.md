@@ -39,9 +39,51 @@ another AND gate together with clk. The outputs of both AND gates go
 into an OR gate, and the OR gate drives the speaker output.
 
 ## B. Frequency divider (Q5, Q7)
-Status: NOT STARTED
-Her answer (short):
+Status: ACCEPTED (2026-12-24)
+Her answer (short): Needed the "what is Hz" basics and the 3-bit
+counter table first. clk: answered "9" (bit number), then "4 Hz"
+(2 x 2); after full explanation (512 x 2 = 1024) she did q3 = 1024/16 =
+64, q7 = 256 times = 4 Hz, q9 = 1024 times = 1 Hz herself. Traced
+every signal: clk -> divider, dtsm, AND after zdbs; hz1 -> seconds;
+hz4 -> mux2 inst5/inst13 (purpose: minutes/hours +1 four times a second,
+correction, after one follow-up); hz64 -> all DFF (purpose not yet:
+add in D4); hz512 -> sound (said "part of zdbs", corrected to the AND
+gate). Q7: 1024 per second (hesitated "or 60"), no correction, sound:
+said "sig500 disappears", corrected to hz512; check question "what is
+left without the divider" -> "clk only" (right).
+To add after D: hz64 purpose in Q5; in Q7 that the switch DFFs would
+get no clock (only if she gets it).
 Report text:
+3.1 Frequency divider. The block freq_divider (inst6) is a 10-bit
+binary counter q(9..0) that adds 1 on every rising edge of clk. In a
+binary counter every bit is two times slower than the bit before it:
+q(0) is 2 times slower than clk, q(1) 4 times, q(2) 8 times, and so on.
+The output hz512 is q(0), so clk is 2 x 512 = 1024 Hz. From this the
+other outputs are:
+| Output | Bit | Times slower than clk | Frequency |
+| hz512 | q(0) | 2 | 512 Hz |
+| hz64 | q(3) | 16 | 64 Hz |
+| hz4 | q(7) | 256 | 4 Hz |
+| hz1 | q(9) | 1024 | 1 Hz |
+The names of the outputs match the calculated frequencies.
+Question 5. Five clock signals are used:
+1. clk, 1024 Hz: the input of the frequency divider, the clock of the
+display block dtsm, and the tone of the sound at sig1k (AND gate with
+sig1k).
+2. hz1, 1 Hz: the clock of the seconds counter.
+3. hz4, 4 Hz: goes into the two mux2 blocks (inst5 and inst13). During
+time correction the minutes or the hours get this clock, so they add 1
+four times per second.
+4. hz64, 64 Hz: the clock of the three D flip-flops (see section 3.3).
+5. hz512, 512 Hz: the tone of the sound at sig500 (AND gate with
+sig500).
+Question 7. Without the frequency divider only clk would be left,
+because hz1, hz4, hz64 and hz512 all come from it. If clk went straight
+into the seconds counter, the seconds would count 1024 times in one
+real second, so the clock would run much too fast. Without hz4 there
+would be no fast time correction. Without hz512 the sound with sig500
+would disappear, but the sound with sig1k would still work, because it
+uses clk.
 
 ## C. Timing module (Q1)
 Status: NOT STARTED
