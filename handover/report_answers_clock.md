@@ -7,7 +7,8 @@ IN PROGRESS (note which key point is still missing), ACCEPTED.
 Status: ACCEPTED (2026-12-23)
 Notes: project at C:/DLC/clock/project/clock/clock, device changed to
 MAX 10 10M50DAF484C7G (location assignments removed). Figure 1 =
-her clock.bdf screenshot (not stored in repo; ask again when building).
+her clock.bdf screenshot, Figure 2 = her cnt60.bdf screenshot (not
+stored in repo; ask again when building).
 
 ## A. Task and system overview
 Status: ACCEPTED (2026-12-24)
@@ -86,9 +87,43 @@ would disappear, but the sound with sig1k would still work, because it
 uses clk.
 
 ## C. Timing module (Q1)
-Status: NOT STARTED
-Her answer (short):
+Status: ACCEPTED (2026-12-24)
+Her answer (short): Could not see the 74160s until shown that cnt60 is
+a block with its own schematic (double-click); sent cnt60.bdf = Figure
+2. First said seconds clk = 1024 Hz (fell for the PIN_J4 label inside
+cnt60); after pointing at the contradiction with her "+1 per second"
+she found hz1, 1 edge/s, +1/s. NAND4 inputs ql0 ql3 (9) qh0 qh2 (5) =
+59 right. Confused the chip's tc (RCO) with the NAND wire named tc;
+after full explanation the cnt24 check (23 -> ld = 0 -> 00) was right.
+Cascade: cs = 0 at 59, 1 at 00 (rising edge); first called cs an
+enable (it is the minutes' clock, p/t are VCC); 10:15:59 -> 10:16:00,
+minute added when 59 goes to 00 (right). Hours' clock path not yet
+(comes in D2).
 Report text:
+3.2 Timing module. The time is counted by three counters: cnt60 for
+the seconds (inst2), cnt60 for the minutes (inst1) and cnt24 for the
+hours (inst). Each counter is built like in Lab 3 from two T74LS160 BCD
+counters, one for the units and one for the tens, and a NAND gate
+(Figure 2 shows cnt60). The T74LS160 is a VHDL version of the 74160, so
+its pins have other names: p and t are ENP and ENT, ld is LDN, clr is
+CLRN, and tc is RCO. In cnt60 the NAND4 gate takes ql[0], ql[3] (units
+1001 = 9) and qh[0], qh[2] (tens 0101 = 5), so it gives 0 only at 59.
+Its output goes to ld of both chips. When ld is 0, the chips load the
+value on data at the next rising edge. data is connected to GND (0000),
+so after 59 the counter shows 00. In cnt24 the NAND3 gate does the same
+at 23, so the hours go from 23 back to 00.
+The output of the NAND gate also leaves the block as tc. For the
+seconds counter this wire is called cs, and it goes through mux2 inst13
+to the clk input of the minutes counter. cs is 0 at 59 and becomes 1 at
+00, so it has a rising edge exactly when the seconds go from 59 to 00.
+At this moment the minutes add 1, for example 10:15:59 becomes
+10:16:00.
+Question 1. The clk input of the seconds counter (inst2) gets hz1 from
+the frequency divider. hz1 is 1 Hz, so it has one rising edge per
+second. The T74LS160 adds 1 on every rising edge when p = t = 1, so the
+seconds counter adds 1 every second. When it reaches 59, the NAND4 gate
+makes ld = 0, and on the next rising edge the counter loads 00 and
+starts again.
 
 ## D1. Normal timing vs correction (Q4)
 Status: NOT STARTED
