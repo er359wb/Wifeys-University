@@ -329,6 +329,15 @@ press of the same switch to correct the hours. This would need a small
 extra circuit that counts the presses.
 
 ## H. Conclusion
-Status: IN PROGRESS (asked what she understood best and what was hardest)
-Her answer (short):
+Status: ACCEPTED (2026-12-25)
+Her answer (short): the clock has a display and a sound maker with
+sounds at 59:50, 52, 54, 56, 58 and another one at the new hour ("louder",
+means higher); minutes and hours can be corrected separately, which is
+the fastest way. Did not say what she learned or what was hardest;
+not invented in the text.
 Report text:
+5. Conclusion. This project is a digital clock that shows the time on a
+display and also makes sounds. It gives low sounds at 59:50, 59:52,
+59:54, 59:56 and 59:58 and a higher sound when a new hour starts. The
+clock is built so that the minutes and the hours can be corrected
+separately, which is the fastest way to set the time.
