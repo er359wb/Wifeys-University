@@ -206,7 +206,7 @@ Flip-flops in counters: said 2, then 1 per chip; told 4 bits = 4 per
 chip, 6 x 4 = 24; check freq_divider q(9..0) = 10 (right on second
 ask). Weak spot: 1 flip-flop = 1 bit; re-check it on dtsm sel1 (3 bits)
 in F.
-To add after F: 3 more in dtsm (sel1). The 2012 compile report says 39
+The 2012 compile report says 39
 registers = 3 + 24 + 10 + 3 - 1 merged.
 Report text:
 Question 9. Yes. The top-level schematic has three D flip-flops
@@ -220,14 +220,14 @@ clean signal.
 There are also flip-flops inside the counters, because one flip-flop
 stores one bit. Each T74LS160 stores a 4-bit digit, so it has 4
 flip-flops, and the six chips have 6 x 4 = 24. The frequency divider is
-a 10-bit counter, so it has 10 flip-flops.
+a 10-bit counter, so it has 10 flip-flops. The counter sel1 in dtsm
+has 3 bits, so it has 3 flip-flops.
 
 ## D5. Multiplexers (Q10)
 Status: ACCEPTED (2026-12-25)
 Her answer (short): "proper timing for the minutes and hours"; filled
 A = cs, B = hz4 for inst13 in a small table (tired, one question at a
 time worked). Opened mux2.vhd herself: "customized since I see the vhd".
-To add after F: the case statement in dtsm p2 is also a multiplexer.
 Report text:
 Question 10. Yes. There are two multiplexers mux2 on the top-level
 schematic, and they choose the clock for the counters. inst13 is for
@@ -237,6 +237,9 @@ the hours: A is the carry from the minutes and B is hz4. The mux2 block
 was customized by the developer. When it is opened in Quartus, it shows
 the VHDL file mux2.vhd from the project, and its main line is
 y<=A when S='0' else B;
+There is one more multiplexer inside dtsm. The process p2 takes the six
+digits of the time and passes one of them, chosen by sel1, to the
+decoder. It is also written by the developer in VHDL.
 
 ## E. Hourly chime (Q6)
 Status: ACCEPTED (2026-12-25)
@@ -271,8 +274,9 @@ modulo-6, 0 to 5 (right). Rounds per second: said 1024, then 6 edges =
 6 circles; after an edge table (6 edges = 1 round, 1024/6 = 171) the
 check with 60 Hz -> 10 rounds, eye sees flicker (right). Digit 1 =
 0000110 -> segments c and b (right).
-Asked next: p2 is a kind of what block (mux, for Q10) and flip-flops in
-sel1 (3, for Q9); add to those answers if she gets them.
+sel1 (2 downto 0): first "2 bits", then 3 bits = 3 flip-flops (right,
+added to Q9). p2 = multiplexer, picked from three options (added to
+Q10).
 Report text:
 3.5 Dynamic scan. The clock shows six digits, but all six tubes share
 one output seg[6..0]. So the block dtsm (inst8, Figure 3) shows the
@@ -298,7 +302,7 @@ Question 8. The dynamic scan is done by the component dtsm (inst8). It
 is shown in Figure 3, and its VHDL code is below. [insert dtsm.vhd]
 
 ## G. Other solutions
-Status: NOT STARTED
+Status: IN PROGRESS (asked for one idea, no answer yet)
 Her answer (short):
 Report text:
 
