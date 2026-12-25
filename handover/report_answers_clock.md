@@ -388,7 +388,60 @@ compilation in Quartus 25.1 was successful: 0 errors, 15 warnings, MAX 10
 10M50DAF484C7G, 92 logic elements, 39 registers, 16 pins. Waiting for:
 full schematic screenshot (Figure 4) and her answers on mute_n = 0 and
 run = 0.
-Report text:
+Her answers: mute_n = 0 -> no sound (accepted). run = 0 -> "stops for
+correction time" (mixed pause with sb; explained, use both together).
+Why the seconds stop (no rising edge on clk): she said "idk, just write
+it", so that text is mine, not hers; ask her once before the defence.
+FINAL text of sections 5 and 6 as in the report sent 2026-12-25 (replaces
+the older text below and in H; figures 4-6 = crops of her screenshots):
+5. Other solutions
+I made my own version of the clock in the file clock_idea.bdf. It has
+three changes. The full compilation in Quartus Prime for the MAX 10
+device was successful, with 0 errors.
+5.1. One switch for the time correction
+In the sample design the hours do not change while the minutes are
+corrected. My idea is to let the minutes always push the hours, also
+during correction. Then the user holds only one switch, sb. The minutes
+run fast, every step from 59 to 00 adds one hour, and after 23:59 the
+clock goes back to 00:00.
+To do this, I removed the multiplexer of the hours (inst5) and the NAND2
+gate before it, and connected the tc output of the minutes counter
+directly to the clk input of the hours counter (Figure 4). The switch sa
+is not needed any more, so this part of the circuit is simpler.
+[Figure 4. The minutes counter (inst1) drives the hours counter (inst)
+directly]
+The disadvantage is that a big change takes longer. To go from 08:00 to
+20:00 the minutes have to make 720 steps, which is 180 seconds at 4 Hz,
+while in the sample design the hours correction needs only 3 seconds.
+5.2. Sound switch
+I added an input mute_n and an AND2 gate before the speaker (Figure 5).
+When mute_n is 1, the hourly chime works as usual. When mute_n is 0, the
+output of the AND2 gate is always 0, so there is no sound, for example
+at night.
+[Figure 5. The sound switch mute_n]
+5.3. Pause
+I added an input run that stops the seconds (Figure 6). When run is 1,
+the AND2 gate (inst9) passes the 1 Hz signal to the seconds counter.
+When run is 0, the output of the gate stays 0. There are no rising edges
+on clk, so the counter keeps its value and the time stands still.
+[Figure 6. The pause circuit in front of the seconds counter (inst2)]
+The switch can bounce, and without protection every bounce could add an
+extra second. For this reason run goes through a D flip-flop (inst12).
+It changes run_q only on the rising edge of hz1. At this moment the NOT
+gate gives 0 to the AND2 gate, so the change cannot reach the counter.
+The pause is also useful for setting the time. The minutes can still be
+corrected with sb, because they use hz4 and not the seconds. The user
+can stop the clock, set the time, and start it at the right moment.
+6. Conclusion
+This project is a digital clock that shows the time on a display and
+also makes sounds. It gives low sounds at 59:50, 59:52, 59:54, 59:56 and
+59:58 and a higher sound when a new hour starts. The clock is built so
+that the minutes and the hours can be corrected separately, which is the
+fastest way to set the time. In my own version one switch corrects both
+the minutes and the hours, the sound can be turned off, and the clock
+can be paused.
+
+Older accepted text (superseded):
 4. Other solutions. In the sample design the hours do not change while
 the minutes are corrected. My idea is to let the minutes always push
 the hours, also during correction. Then the user holds only one switch,

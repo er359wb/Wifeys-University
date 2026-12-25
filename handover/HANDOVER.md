@@ -898,9 +898,10 @@ mixed mock and a one-page formula sheet before Monday.
    mux2 + DFF (Q2-4, Q9, Q10) -> hourly chime zdbs (Q6) -> dynamic scan
    dtsm (Q8) -> report. Status
    2026-12-25: all 10 questions, other solutions and conclusion
-   accepted; draft report (9 pages, docx + pdf, not committed) sent to
-   her. Open: clock_v2.bdf (one switch + mute + pause) sent to her for Figure 4 (see G
-   in the log), then rebuild the report with it.
+   accepted; final report (10 pages, docx + pdf, not
+   committed) sent to her with her own Quartus version clock_idea.bdf
+   (one switch, mute, pause; compiles with 0 errors). Left: she fills in
+   name/ID/date and prints it, due Jan 3, 2027; fix whatever she asks.
    She got tired and said "i can't do it anymore": restart gently, one
    small question at a time. Works well for her: small fill-in tables
    and pointing at one table cell. Weak spots: a frequency vs "times
