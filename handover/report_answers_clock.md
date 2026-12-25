@@ -327,6 +327,44 @@ Verified by GHDL simulation of the design's VHDL (2026-12-25), from
 She wants to build it in Quartus (asked 2026-12-25): Save As
 clock_idea.bdf, delete sa, inst12, inst21, inst5, inst17, inst18,
 inst19, wire inst1.tc to inst.clk; screenshot = Figure 4.
+She built clock_idea.bdf (one switch); wiring checked from her
+screenshot, correct = Figure 4. Then asked for the double press version.
+Plan: Moore FSM press_ctrl (clk = hz64, key = inst14.Q, active low);
+sel_min -> inst13.S (NOT inst16 removed), sel_hour -> S of a new mux2
+for the hours (A = inst1.tc, B = hz4, Y -> inst.clk). Simulated in GHDL:
+short press nothing, hold 5 s +19 min, double press + 3 s hold +12 h,
+normal timing still right. Asked her to fill the state table (4 blanks:
+GAP pressed -> HOUR, GAP timeout -> IDLE, MIN/HOUR released -> IDLE)
+before giving the code:
+```vhdl
+library ieee; use ieee.std_logic_1164.all; use ieee.std_logic_unsigned.all;
+entity press_ctrl is
+  port(clk,key:in std_logic; sel_min,sel_hour:out std_logic);
+end press_ctrl;
+architecture behave of press_ctrl is
+  type state_type is (IDLE,PRESS1,GAP,MIN,HOUR);
+  signal state:state_type:=IDLE;
+  signal t:std_logic_vector(4 downto 0):="00000";
+begin
+  process(clk)
+  begin
+    if rising_edge(clk) then
+      t<=t+1;
+      case state is
+        when IDLE   => t<="00000"; if key='0' then state<=PRESS1; end if;
+        when PRESS1 => if key='1' then state<=GAP; t<="00000";
+                       elsif t=31 then state<=MIN; end if;
+        when GAP    => if key='0' then state<=HOUR;
+                       elsif t=31 then state<=IDLE; end if;
+        when MIN    => if key='1' then state<=IDLE; end if;
+        when HOUR   => if key='1' then state<=IDLE; end if;
+      end case;
+    end if;
+  end process;
+  sel_min<='1' when state=MIN else '0';
+  sel_hour<='1' when state=HOUR else '0';
+end behave;
+```
 Report text:
 4. Other solutions. In the sample design the hours do not change while
 the minutes are corrected. My idea is to let the minutes always push
