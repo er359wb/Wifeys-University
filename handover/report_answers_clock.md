@@ -300,6 +300,16 @@ the eye sees all six digits at the same time without flickering. With a
 would flicker.
 Question 8. The dynamic scan is done by the component dtsm (inst8). It
 is shown in Figure 3, and its VHDL code is below. [insert dtsm.vhd]
+After the code (added at her request, "need more than just picture"):
+The inputs of dtsm are clk (1024 Hz) and the time from the counters: h
+(hours), m (minutes) and s (seconds). The outputs are seg7out, which
+draws the digit, and sel, which turns on one of the six tubes. Three
+steps: p1 counts sel1 from 0 to 5 again and again, one step on every
+rising edge of clk; p2 takes the digit that belongs to this sel1; p3
+changes this digit into the seven segments. Table for 12:34:56: sel 000
+to 101 -> h tens 1, h units 2, m tens 3, m units 4, s tens 5, s units 6.
+Only one tube is on at a time, but the round repeats about 171 times
+per second, so the eye sees the whole time 12:34:56.
 
 ## G. Other solutions
 Status: ACCEPTED (2026-12-25)
