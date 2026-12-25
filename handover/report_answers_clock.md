@@ -302,11 +302,33 @@ Question 8. The dynamic scan is done by the component dtsm (inst8). It
 is shown in Figure 3, and its VHDL code is below. [insert dtsm.vhd]
 
 ## G. Other solutions
-Status: IN PROGRESS (asked for one idea, no answer yet)
-Her answer (short):
+Status: ACCEPTED (2026-12-25)
+Her answer (short): Her own idea: holding the minutes correction should
+also carry into the hours, 59 -> 00 adds an hour, after 23:59 back to
+00:00. Circuit change, also hers: remove the hours mux2 and connect the
+minutes tc to clk of the hours ("into tc or clk"; told tc is an
+output). sa no longer needed, long corrections take longer (both
+right). Then proposed a double tap on the switch to change the hours.
+Told to her, not asked: 08:00 -> 20:00 = 720 / 4 = 180 s; double tap
+needs a press counter and the hours mux2 kept.
 Report text:
+4. Other solutions. In the sample design the hours do not change while
+the minutes are corrected. My idea is to let the minutes always push
+the hours, also during correction. Then the user holds only one switch,
+sb. The minutes run fast, every step from 59 to 00 adds one hour, and
+after 23:59 the clock goes back to 00:00.
+To do this, the multiplexer of the hours (inst5) and the NAND2 gate
+before it can be removed, and the tc output of the minutes counter can
+be connected directly to the clk input of the hours counter. The switch
+sa is not needed any more, so the circuit is simpler.
+The disadvantage is that a big change takes longer. To go from 08:00 to
+20:00 the minutes have to make 720 steps, which is 180 seconds at 4 Hz,
+while in the sample design the hours correction needs only 3 seconds.
+Another option is to keep the multiplexer of the hours and use a double
+press of the same switch to correct the hours. This would need a small
+extra circuit that counts the presses.
 
 ## H. Conclusion
-Status: NOT STARTED
+Status: IN PROGRESS (asked what she understood best and what was hardest)
 Her answer (short):
 Report text:
