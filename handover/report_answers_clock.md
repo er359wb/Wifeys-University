@@ -239,9 +239,29 @@ the VHDL file mux2.vhd from the project, and its main line is
 y<=A when S='0' else B;
 
 ## E. Hourly chime (Q6)
-Status: NOT STARTED
-Her answer (short):
+Status: ACCEPTED (2026-12-25)
+Her answer (short): sig1k: first "minutes, seconds and hours 0", after
+looking at the code "it doesn't have hours in it". sig500: 59:50, 54,
+56, 58, missed 52, added it. Said 00:00 is "louder" (corrected to
+higher). Sound table 59:50 to 00:01 all right: sig500, nothing, sig500,
+nothing, sig1k, nothing. AND/OR wiring was found by her in A.
 Report text:
+3.4 Hourly chime. The block zdbs (inst7) reads the minutes and the
+seconds from the counters, but not the hours, so it works the same way
+every hour. It has two outputs. sig500 is 1 at 59:50, 59:52, 59:54,
+59:56 and 59:58. sig1k is 1 at 00:00, when a new hour starts. Each of
+them stays 1 for one second.
+sig500 goes into an AND gate with hz512, and sig1k goes into an AND
+gate with clk (1024 Hz). The AND gate lets the tone through only while
+the signal is 1. Both AND gates go into an OR gate, which drives the
+speaker.
+Question 6. Before a new hour the speaker gives five low sounds (512
+Hz) at 59:50, 59:52, 59:54, 59:56 and 59:58, with one second of silence
+after each. At 00:00 it gives one higher sound (1024 Hz) for one
+second, and then it is silent until the end of the next hour. The
+module does this with the block zdbs, which finds the right time, two
+AND gates, which let the tones through, and an OR gate, which joins them
+into the speaker output.
 
 ## F. Dynamic scan (Q8)
 Status: NOT STARTED
