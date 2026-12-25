@@ -311,6 +311,12 @@ output). sa no longer needed, long corrections take longer (both
 right). Then proposed a double tap on the switch to change the hours.
 Told to her, not asked: 08:00 -> 20:00 = 720 / 4 = 180 s; double tap
 needs a press counter and the hours mux2 kept.
+Verified by GHDL simulation of the design's VHDL (2026-12-25), from
+00:00:00 with sb = 0: her version gives 01:04 at 16 s, 12:00 at 180 s,
+23:56 at 359 s, 00:04 at 361 s; the sample design keeps hours at 00.
+She wants to build it in Quartus (asked 2026-12-25): Save As
+clock_idea.bdf, delete sa, inst12, inst21, inst5, inst17, inst18,
+inst19, wire inst1.tc to inst.clk; screenshot = Figure 4.
 Report text:
 4. Other solutions. In the sample design the hours do not change while
 the minutes are corrected. My idea is to let the minutes always push

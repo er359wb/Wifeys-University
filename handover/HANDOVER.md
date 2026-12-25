@@ -897,8 +897,10 @@ mixed mock and a one-page formula sheet before Monday.
    divider (Q5, Q7) -> counter cascade (Q1) -> time correction with
    mux2 + DFF (Q2-4, Q9, Q10) -> hourly chime zdbs (Q6) -> dynamic scan
    dtsm (Q8) -> report. Status
-   2026-12-25: all 10 questions accepted, next is other solutions
-   (G), conclusion (H), then building the report.
+   2026-12-25: all 10 questions, other solutions and conclusion
+   accepted; draft report (9 pages, docx + pdf, not committed) sent to
+   her. Open: she may build her own idea in Quartus for Figure 4 (see G
+   in the log), then rebuild the report with it.
    She got tired and said "i can't do it anymore": restart gently, one
    small question at a time. Works well for her: small fill-in tables
    and pointing at one table cell. Weak spots: a frequency vs "times
