@@ -383,6 +383,11 @@ DFF clock: also right if inst12 clock = hz1 directly (simulated in GHDL,
 no extra seconds; without the DFF 2-3 extra). Missing: hz1 on the inst12
 clock. A pause takes effect after the current second ends. Then compile,
 screenshot = figure, rewrite section 5 text.
+2026-12-25: her clock_idea.bdf is finished (inst12 clock = hz1) and full
+compilation in Quartus 25.1 was successful: 0 errors, 15 warnings, MAX 10
+10M50DAF484C7G, 92 logic elements, 39 registers, 16 pins. Waiting for:
+full schematic screenshot (Figure 4) and her answers on mute_n = 0 and
+run = 0.
 Report text:
 4. Other solutions. In the sample design the hours do not change while
 the minutes are corrected. My idea is to let the minutes always push
