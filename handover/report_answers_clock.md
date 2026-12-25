@@ -126,14 +126,56 @@ makes ld = 0, and on the next rising edge the counter loads 00 and
 starts again.
 
 ## D1. Normal timing vs correction (Q4)
-Status: NOT STARTED
-Her answer (short):
+Status: ACCEPTED (2026-12-25)
+Her answer (short): mux2 (S=0 -> A, S=1 -> B) right at once; said
+"every 59 seconds" (fixed to once per 60 s). Called hz4 "slower by 4",
+then "256 per second / slower"; after full explanation (256 is vs clk;
+4 per second vs 1 per 60 s) check 10:15 -> 10:40 = 6.25 s right.
+Filled the sb table herself (sb 1 -> Q 1 -> S 0 -> cs normal; sb 0 ->
+S 1 -> hz4 correction). Found the hours chain sa -> DFF -> NOT -> mux2
+inst5 herself; sa = 0 -> S = 1 -> correction right.
 Report text:
+3.3 Time correction (part 1). The minutes and the hours each have
+their own mux2 block, which chooses the clock for the counter. mux2 is
+a 2-to-1 multiplexer: Y = A when S = 0, and Y = B when S = 1. For the
+minutes (mux2 inst13), A is cs, the carry from the seconds, and B is
+hz4. The select input S comes from the switch sb: sb goes into a D
+flip-flop (inst14), its output Q goes through a NOT gate (inst16), and
+the result b goes to S. The hours have the same chain with the switch
+sa, the D flip-flop inst12, a NOT gate and mux2 inst5, and B is again
+hz4.
+For the hours, A does not come straight from the minutes. The tc
+output of the minutes goes through a NOT gate into a NAND2 gate, and
+the other input of the NAND2 is NOT b. In normal mode b = 0, so NOT b =
+1 and the NAND2 output is equal to tc of the minutes. The hours then
+add 1 when the minutes go from 59 to 00, for example 10:59:59 becomes
+11:00:00. When the minutes are being corrected, b = 1 and NOT b = 0, so
+the NAND2 output is always 1. A has no rising edge, so the hours do not
+change while only the minutes are corrected.
+Question 4. The clock uses the switches sa and sb to tell normal timing
+from time correction. Each switch goes through a D flip-flop and a NOT
+gate to the S input of a mux2. If the switch is 1, then Q = 1 and S =
+0, so the mux passes A, the carry from the lower counter, and the clock
+counts normally. If the switch is 0, then Q = 0 and S = 1, so the mux
+passes B = hz4 and the counter is in time correction.
 
 ## D2. Rapid correction (Q2)
-Status: NOT STARTED
-Her answer (short):
+Status: ACCEPTED (2026-12-25)
+Her answer (short): Hours speed: said "240 seconds add" twice (mixed
+with my 60-second comparison); after explanation, check 08 -> 20 = 3 s
+right. NAND2 (deeper point): traced it herself from the wires; filled
+the b = 0 table right (A = tc of minutes, "similar to cs"); b = 1
+table right (1, 1) but first said hours still change; after pointing at
+her table (no rising edge): "only minutes are changing" (right).
 Report text:
+Question 2. During time correction the counter gets hz4 instead of the
+normal carry. hz4 has 4 rising edges per second, so the minutes (or the
+hours) add 1 four times per second, while normally the minutes add 1
+only once in 60 seconds. For example, to change 10:15 to 10:40 the
+minutes correction needs only about 25 / 4 = 6.25 seconds. The minutes
+and the hours have separate switches (sb and sa) and separate mux2
+blocks, so they are corrected separately. (The NAND2 detail is in
+section 3.3.)
 
 ## D3. Clearing the seconds (Q3)
 Status: NOT STARTED
