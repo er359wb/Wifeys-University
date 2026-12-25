@@ -375,6 +375,14 @@ Limit: sc cannot clear while paused (no clock edge). Netlist checked
 and logic simulated in GHDL; not yet opened in Quartus. Waiting for:
 her answers on the two gates, Analysis & Synthesis result, screenshot.
 Then rewrite section 4/5 text and add the figure.
+She builds it HERSELF in clock_idea.bdf (clock_v2.bdf is only for
+comparison). Mute done and checked: OR2 inst4 -> AND2 inst5 (+ mute_n)
+-> speaker. Pause: AND2 inst9 -> inst2.clk; inputs NOT hz1 (inst17) and
+run_q = Q of DFF inst12 (D = run). Her NOT sits at the AND2, not at the
+DFF clock: also right if inst12 clock = hz1 directly (simulated in GHDL,
+no extra seconds; without the DFF 2-3 extra). Missing: hz1 on the inst12
+clock. A pause takes effect after the current second ends. Then compile,
+screenshot = figure, rewrite section 5 text.
 Report text:
 4. Other solutions. In the sample design the hours do not change while
 the minutes are corrected. My idea is to let the minutes always push
