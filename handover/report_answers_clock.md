@@ -223,7 +223,8 @@ flip-flops, and the six chips have 6 x 4 = 24. The frequency divider is
 a 10-bit counter, so it has 10 flip-flops.
 
 ## D5. Multiplexers (Q10)
-Status: NOT STARTED
+Status: IN PROGRESS (questions asked: which mux2 does what; double-click
+mux2, custom or built-in; no answer yet)
 Her answer (short):
 Report text:
 
