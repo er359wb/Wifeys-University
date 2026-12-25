@@ -223,10 +223,20 @@ flip-flops, and the six chips have 6 x 4 = 24. The frequency divider is
 a 10-bit counter, so it has 10 flip-flops.
 
 ## D5. Multiplexers (Q10)
-Status: IN PROGRESS (questions asked: which mux2 does what; double-click
-mux2, custom or built-in; no answer yet)
-Her answer (short):
+Status: ACCEPTED (2026-12-25)
+Her answer (short): "proper timing for the minutes and hours"; filled
+A = cs, B = hz4 for inst13 in a small table (tired, one question at a
+time worked). Opened mux2.vhd herself: "customized since I see the vhd".
+To add after F: the case statement in dtsm p2 is also a multiplexer.
 Report text:
+Question 10. Yes. There are two multiplexers mux2 on the top-level
+schematic, and they choose the clock for the counters. inst13 is for
+the minutes: input A is cs, the carry from the seconds, for normal
+timing, and input B is hz4 for time correction. inst5 does the same for
+the hours: A is the carry from the minutes and B is hz4. The mux2 block
+was customized by the developer. When it is opened in Quartus, it shows
+the VHDL file mux2.vhd from the project, and its main line is
+y<=A when S='0' else B;
 
 ## E. Hourly chime (Q6)
 Status: NOT STARTED
