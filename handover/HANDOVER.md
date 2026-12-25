@@ -899,7 +899,7 @@ mixed mock and a one-page formula sheet before Monday.
    dtsm (Q8) -> report. Status
    2026-12-25: all 10 questions, other solutions and conclusion
    accepted; draft report (9 pages, docx + pdf, not committed) sent to
-   her. Open: she may build her own idea in Quartus for Figure 4 (see G
+   her. Open: clock_v2.bdf (one switch + mute + pause) sent to her for Figure 4 (see G
    in the log), then rebuild the report with it.
    She got tired and said "i can't do it anymore": restart gently, one
    small question at a time. Works well for her: small fill-in tables

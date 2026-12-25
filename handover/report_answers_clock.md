@@ -365,6 +365,16 @@ begin
   sel_hour<='1' when state=HOUR else '0';
 end behave;
 ```
+Instead of the double press she chose "make 1 and 2" (mute + pause)
+from a list. Sent her clock_v2.bdf (2026-12-25), generated from
+clock.bdf = one-switch idea plus: mute: AND2 inst24 (OR2 out, pin
+mute_n) -> speaker. Pause: pin run -> DFF inst12 clocked by NOT hz1
+(inst22), Q AND hz1 (inst23) = hz1_run -> seconds clk. The DFF on the
+falling edge is needed: plain AND gave 3 extra seconds in simulation.
+Limit: sc cannot clear while paused (no clock edge). Netlist checked
+and logic simulated in GHDL; not yet opened in Quartus. Waiting for:
+her answers on the two gates, Analysis & Synthesis result, screenshot.
+Then rewrite section 4/5 text and add the figure.
 Report text:
 4. Other solutions. In the sample design the hours do not change while
 the minutes are corrected. My idea is to let the minutes always push
