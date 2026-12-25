@@ -53,8 +53,8 @@ add in D4); hz512 -> sound (said "part of zdbs", corrected to the AND
 gate). Q7: 1024 per second (hesitated "or 60"), no correction, sound:
 said "sig500 disappears", corrected to hz512; check question "what is
 left without the divider" -> "clk only" (right).
-To add after D: hz64 purpose in Q5; in Q7 that the switch DFFs would
-get no clock (only if she gets it).
+hz64 purpose added to Q5 after D4. Optional for Q7: the switch DFFs
+would get no clock (only if she gets it).
 Report text:
 3.1 Frequency divider. The block freq_divider (inst6) is a 10-bit
 binary counter q(9..0) that adds 1 on every rising edge of clk. In a
@@ -76,7 +76,8 @@ sig1k).
 3. hz4, 4 Hz: goes into the two mux2 blocks (inst5 and inst13). During
 time correction the minutes or the hours get this clock, so they add 1
 four times per second.
-4. hz64, 64 Hz: the clock of the three D flip-flops (see section 3.3).
+4. hz64, 64 Hz: the clock of the three D flip-flops, which take the
+values of the switches sa, sb and sc and remove their bouncing.
 5. hz512, 512 Hz: the tone of the sound at sig500 (AND gate with
 sig500).
 Question 7. Without the frequency divider only clk would be left,
@@ -196,9 +197,30 @@ most. While sc stays 0, the seconds stay at 00. When sc is 1 again, the
 seconds count on from 00.
 
 ## D4. Flip-flops (Q9)
-Status: NOT STARTED
-Her answer (short):
+Status: ACCEPTED (2026-12-25)
+Her answer (short): 3 DFF, clock hz64, D = sa sb sc (right at once).
+Purpose: first only "important for correction"; bounce timing table
+(first try 1 0 0 0 1, after the edge rule 1 1 1 1 0): sb changes 3
+times, Q once, "MUX gets Q since it doesn't change that often" (right).
+Flip-flops in counters: said 2, then 1 per chip; told 4 bits = 4 per
+chip, 6 x 4 = 24; check freq_divider q(9..0) = 10 (right on second
+ask). Weak spot: 1 flip-flop = 1 bit; re-check it on dtsm sel1 (3 bits)
+in F.
+To add after F: 3 more in dtsm (sel1). The 2012 compile report says 39
+registers = 3 + 24 + 10 + 3 - 1 merged.
 Report text:
+Question 9. Yes. The top-level schematic has three D flip-flops
+(inst12, inst14 and inst15). Their D inputs are the switches sa, sb and
+sc, and all three use hz64 as the clock. A real switch bounces: when it
+is moved, its signal can change several times in a few milliseconds. A
+D flip-flop copies D to Q only on a rising edge of its clock, about
+every 16 ms, and keeps the old value between the edges. So sb can
+change three times while Q changes only once, and the mux2 blocks get a
+clean signal.
+There are also flip-flops inside the counters, because one flip-flop
+stores one bit. Each T74LS160 stores a 4-bit digit, so it has 4
+flip-flops, and the six chips have 6 x 4 = 24. The frequency divider is
+a 10-bit counter, so it has 10 flip-flops.
 
 ## D5. Multiplexers (Q10)
 Status: NOT STARTED
