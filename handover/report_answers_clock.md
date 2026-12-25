@@ -18,8 +18,6 @@ names and the clk wire: inst = cnt24 = hours, inst2 = seconds because
 its cs feeds inst1 = minutes. dtsm gives seg and sel. Speaker: first
 said "from zdbs"; after two follow-ups: sig500 AND hz512, sig1k AND clk,
 both into OR -> speaker; zdbs inputs jm (minutes) and js (seconds).
-Not covered yet: DFF/mux2/switches (add a sentence to section 2 once D
-is accepted).
 Report text:
 1. Task. The task of this project is to analyse a multifunctional
 digital clock designed in Quartus Prime. The clock has to count hours,
@@ -38,6 +36,9 @@ the minutes (jm) and the seconds (js) from the counters. Its output
 sig500 goes into an AND gate together with hz512, and sig1k goes into
 another AND gate together with clk. The outputs of both AND gates go
 into an OR gate, and the OR gate drives the speaker output.
+The switches sa, sb and sc are used for time correction: sa for the
+hours, sb for the minutes and sc for clearing the seconds. Each switch
+goes through its own D flip-flop (section 3.3).
 
 ## B. Frequency divider (Q5, Q7)
 Status: ACCEPTED (2026-12-24)
@@ -178,9 +179,21 @@ blocks, so they are corrected separately. (The NAND2 detail is in
 section 3.3.)
 
 ## D3. Clearing the seconds (Q3)
-Status: NOT STARTED
-Her answer (short):
+Status: ACCEPTED (2026-12-25)
+Her answer (short): No NOT gate, sc = 0 clears, stays cleared while
+held (right at once). Synchronous clear: "1 rising edge later" (right),
+but called hz1 "just a bit slower than clk", then took 1024 as seconds
+("17 minutes"). After full explanation, check (press at 2.3 s): "after
+a second", roughly right; exact answer (at 3 s, 0.7 s later) was told
+to her. Weak spot: ratio between frequencies vs time in seconds.
 Report text:
+Question 3. The switch sc goes through the D flip-flop inst15 to the
+clr input of the seconds counter (inst2). There is no NOT gate here, so
+sc = 0 gives clr = 0, and both T74LS160 chips are cleared to 0000. The
+seconds do not have to count up to 59, they go directly to 00. The
+clear happens on the next rising edge of hz1, so it takes one second at
+most. While sc stays 0, the seconds stay at 00. When sc is 1 again, the
+seconds count on from 00.
 
 ## D4. Flip-flops (Q9)
 Status: NOT STARTED
