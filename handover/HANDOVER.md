@@ -1,6 +1,6 @@
 # Handover
 
-Last updated: 2026-12-25 (course project report 9/10, see Next steps 8). Before: 2026-12-14 (final exam WRITTEN; her scratch draft reviewed,
+Last updated: 2026-12-25 (course project report 10/10 questions, see Next steps 8). Before: 2026-12-14 (final exam WRITTEN; her scratch draft reviewed,
 see "Exam draft review" under FINAL EXAM). Before: 2026-12-13 evening
 (mock 2 = 78/100 after regrade; Mealy done; cheat sheet sent).
 Earlier: 2026-12-11 (trainer module 1 flip-flops done, 13/14;
@@ -897,8 +897,8 @@ mixed mock and a one-page formula sheet before Monday.
    divider (Q5, Q7) -> counter cascade (Q1) -> time correction with
    mux2 + DFF (Q2-4, Q9, Q10) -> hourly chime zdbs (Q6) -> dynamic scan
    dtsm (Q8) -> report. Status
-   2026-12-25: 9 of 10 questions accepted (all but 8), next is Q8
-   (dynamic scan), then other solutions, conclusion.
+   2026-12-25: all 10 questions accepted, next is other solutions
+   (G), conclusion (H), then building the report.
    She got tired and said "i can't do it anymore": restart gently, one
    small question at a time. Works well for her: small fill-in tables
    and pointing at one table cell. Weak spots: a frequency vs "times

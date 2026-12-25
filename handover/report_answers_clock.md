@@ -264,9 +264,38 @@ AND gates, which let the tones through, and an OR gate, which joins them
 into the speaker output.
 
 ## F. Dynamic scan (Q8)
-Status: NOT STARTED
-Her answer (short):
+Status: ACCEPTED (2026-12-25)
+Her answer (short): sent the dtsm screenshot (Figure 3) and the full
+dtsm.vhd. 12:34:56 with sel 011 and 100 -> 4 and 5 (right). sel1 =
+modulo-6, 0 to 5 (right). Rounds per second: said 1024, then 6 edges =
+6 circles; after an edge table (6 edges = 1 round, 1024/6 = 171) the
+check with 60 Hz -> 10 rounds, eye sees flicker (right). Digit 1 =
+0000110 -> segments c and b (right).
+Asked next: p2 is a kind of what block (mux, for Q10) and flip-flops in
+sel1 (3, for Q9); add to those answers if she gets them.
 Report text:
+3.5 Dynamic scan. The clock shows six digits, but all six tubes share
+one output seg[6..0]. So the block dtsm (inst8, Figure 3) shows the
+digits one after another. seg says which digit to draw, and sel says
+which of the six tubes is on. The other five tubes are off at that
+moment.
+The VHDL code of dtsm has three processes:
+1. p1 is a modulo-6 counter. sel1 counts from 0 to 5 on the rising
+edges of clk, and its value goes to the output sel.
+2. p2 chooses the digit for the current sel1. For example, if the time
+is 12:34:56, then 011 gives the units of the minutes, 4, and 100 gives
+the tens of the seconds, 5.
+3. p3 is the BCD to 7-segment decoder. It changes the digit into seven
+bits in the order g f e d c b a, where 1 means that the segment is on.
+For example, the digit 1 is 0000110, so only the segments b and c are
+on.
+One full round needs 6 rising edges of clk. clk is 1024 Hz, so there
+are 1024 / 6 = about 171 rounds per second. This is more than 25, so
+the eye sees all six digits at the same time without flickering. With a
+60 Hz clock there would be only 10 rounds per second, and the display
+would flicker.
+Question 8. The dynamic scan is done by the component dtsm (inst8). It
+is shown in Figure 3, and its VHDL code is below. [insert dtsm.vhd]
 
 ## G. Other solutions
 Status: NOT STARTED
