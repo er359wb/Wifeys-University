@@ -900,7 +900,8 @@ mixed mock and a one-page formula sheet before Monday.
    2026-12-25: all 10 questions, other solutions and conclusion
    accepted; final report (10 pages, docx + pdf, not
    committed) sent to her with her own Quartus version clock_idea.bdf
-   (one switch, mute, pause; compiles with 0 errors). Left: she fills in
+   (one switch, mute, pause; compiles with 0 errors). Rewritten 2026-12-27 as flowing text
+   (final text at the end of the log). Left: she fills in
    name/ID/date and prints it, due Jan 3, 2027; fix whatever she asks.
    She got tired and said "i can't do it anymore": restart gently, one
    small question at a time. Works well for her: small fill-in tables
