@@ -900,7 +900,8 @@ mixed mock and a one-page formula sheet before Monday.
    2026-12-25: all 10 questions, other solutions and conclusion
    accepted; final report (10 pages, docx + pdf, not
    committed) sent to her with her own Quartus version clock_idea.bdf
-   (one switch, mute, pause; compiles with 0 errors). Rewritten 2026-12-27 as flowing text
+   (one switch, mute, pause; compiles with 0 errors). 2026-12-28: humanized, section 4 =
+   other solutions (one switch, counters in VHDL, both compiled)
    (final text at the end of the log). Left: she fills in
    name/ID/date and prints it, due Jan 3, 2027; fix whatever she asks.
    She got tired and said "i can't do it anymore": restart gently, one

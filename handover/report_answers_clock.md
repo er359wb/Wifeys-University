@@ -485,8 +485,8 @@ folder listed), so she got a finished schematic clock_v3.bdf = her
 clock_idea.bdf logic with cnt60v/cnt24v already placed (netlist checked).
 Compiled by her 2026-12-28, Quartus 25.1: 0 errors, 17 warnings, 94 logic
 elements, 39 registers, 16 pins (74160 version: 92, 39, 16). She sent the
-full schematic screenshot. NOT in the report yet: wait for her answer on
-"counter shows 29, which branch, what next?", then add it as a section after 4.1. cnt24v is the
+full schematic screenshot. "29, which branch?" -> "branch 2, 30" (right at once). In the report as
+section 4.2, full schematic = Figure 7. cnt24v is the
 same with 2 and 3 and without clr. The code is mine; ask her to explain
 the four branches before it goes into the report.
 
@@ -545,7 +545,7 @@ can be corrected with switches, and a speaker makes a sound before every
 new hour.
 
 I start with the whole circuit and then explain each part of it. Section
-4 is about my own version of the clock. The answers to the ten questions
+4 shows other solutions that I tried. The answers to the ten questions
 are inside the text in **bold**, and section 6 shows where to find them.
 
 ### 2. System overview
@@ -701,19 +701,23 @@ developer, with the line y<=A when S='0' else B; in it. One more
 multiplexer is written inside dtsm: the process p2, which passes one of
 the six digits to the decoder.
 
-### 4. My own version of the clock
+### 4. Other solutions
 
-For the other solutions I saved the schematic as clock_idea.bdf and
-changed three things in it. The sample project was made for an old
-Cyclone chip, and my version of Quartus does not compile for it without
-a license, so I changed the device to MAX 10 (10M50DAF484C7G). After
-that the full compilation was successful, with 0 errors. My version uses
-92 logic elements and 16 pins.
+The first two changes in this section do the same work as the sample
+design in another way: the time correction with one switch and the
+counters in VHDL. The sound switch and the pause are small additions.
+The complete schematic with all four changes is on the last page (Figure
+7).
+
+The sample project was made for an old Cyclone chip, and my version of
+Quartus does not compile for it without a license, so I changed the
+device to MAX 10 (10M50DAF484C7G). After that the full compilation was
+successful, with 0 errors.
 
 #### 4.1 One switch for the time correction
 
 In the sample design the hours do not move while the minutes are
-corrected. In my version the minutes always push the hours, also during
+corrected. In my solution the minutes always push the hours, also during
 correction, so one switch (sb) is enough. The minutes run fast, every
 step from 59 to 00 adds one hour, and after 23:59 the clock goes back to
 00:00.
@@ -728,7 +732,30 @@ The disadvantage is that a big change is slow. To go from 08:00 to 20:00
 the minutes have to make 720 steps, which is 180 seconds. In the sample
 design it takes 3 seconds.
 
-#### 4.2 Sound switch
+#### 4.2 Counters in VHDL
+
+In the sample design a counter is a schematic with two T74LS160 chips
+and a NAND gate. The same counter can be one VHDL file, cnt60v.vhd. This
+is its main part, where low is the units digit and high is the tens
+digit:
+
+[process and tc line of cnt60v.vhd]
+
+On every rising edge only one branch is performed. If the counter shows
+29, low is 9 but high is 2, so the branch low=9 is performed and the
+next number is 30. At 59 the branch above it works and the counter goes
+back to 00. The output tc is 0 only at 59, the same as the NAND gate in
+cnt60. The hours counter cnt24v.vhd is written in the same way for 23
+and has no clr.
+
+The new blocks have the same inputs and outputs as cnt60 and cnt24, so I
+put them in the same places and the rest of the circuit did not change.
+This version is clock_v3.bdf. It uses 94 logic elements, and the version
+with the T74LS160 chips uses 92; both have 39 registers. So the size is
+almost the same, but the VHDL counter is easier to change: for another
+modulo only the numbers in the code are different.
+
+#### 4.3 Sound switch
 
 The clock makes sounds at night too, so I added a switch to turn them
 off. It is a new input mute_n and an AND2 gate before the speaker
@@ -737,7 +764,7 @@ the output of the gate is always 0 and the speaker is silent.
 
 [Figure 5. The sound switch mute_n]
 
-#### 4.3 Pause
+#### 4.4 Pause
 
 The input run stops the clock. It controls the AND2 gate inst9, which
 stands before the seconds counter (Figure 6). When run is 1, the 1 Hz
@@ -762,9 +789,10 @@ This project is a digital clock that shows the time on a display and
 also makes sounds: low ones at 59:50, 59:52, 59:54, 59:56 and 59:58 and
 a higher one when a new hour starts. The minutes and the hours are
 corrected separately, and this is the fastest way to set the time. My
-version needs only one switch for it but is slower (180 seconds against
-3 for a change of 12 hours). It can also be paused, and its sound can be
-turned off.
+solution needs only one switch for it but is slower (180 seconds against
+3 for a change of 12 hours). The counters can also be written in VHDL,
+and the circuit stays almost the same size. My version can be paused,
+and its sound can be turned off.
 
 ### 6. Where the questions are answered
 
@@ -775,3 +803,5 @@ Questions 2 and 4 about the time correction are in section 3.3, question
 chime is in 3.5. The dynamic scan with its screenshot and code (question
 8) is in section 3.6. The flip-flops and the multiplexers (questions 9
 and 10) are in section 3.7.
+
+[Figure 7. My version of the clock with all changes (clock_v3.bdf)]
