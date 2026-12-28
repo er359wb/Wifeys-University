@@ -472,6 +472,59 @@ display and also makes sounds. It gives low sounds at 59:50, 59:52,
 clock is built so that the minutes and the hours can be corrected
 separately, which is the fastest way to set the time.
 
+## Second "other solution": counters in VHDL (2026-12-28)
+
+"Other solutions" in the task = the same clock done another way. 4.1 fits;
+mute and pause are extra features. She asked for another way and asked me
+to make it. Sent her cnt60v.vhd, cnt24v.vhd and matching .bsf symbols
+(same size and pins as cnt60/cnt24, so they swap in place in a copy
+clock_vhdl.bdf). GHDL: full clock compared with the original counters
+over about 75 min of clock time incl. sc, sb and 23 -> 00, always equal.
+NOT compiled in Quartus and NOT in the report yet: wait for her
+screenshot and result, then add it as a section after 4.1. cnt24v is the
+same with 2 and 3 and without clr. The code is mine; ask her to explain
+the four branches before it goes into the report.
+
+```vhdl
+LIBRARY ieee;
+USE ieee.std_logic_1164.ALL;
+USE ieee.std_logic_unsigned.ALL;
+
+entity cnt60v is
+  port(clk,clr:in std_logic;
+       ql,qh:out std_logic_vector(3 downto 0);
+       tc:out std_logic);
+end cnt60v;
+
+architecture behave of cnt60v is
+signal low:std_logic_vector(3 downto 0);
+signal high:std_logic_vector(3 downto 0);
+
+begin
+  process(clk)
+    begin
+      if rising_edge(clk) then
+        if clr='0' then
+          low<="0000";
+          high<="0000";
+        elsif high=5 and low=9 then
+          low<="0000";
+          high<="0000";
+        elsif low=9 then
+          low<="0000";
+          high<=high+1;
+        else
+          low<=low+1;
+        end if;
+      end if;
+  end process;
+
+  tc<='0' when high=5 and low=9 else '1';
+  ql<=low;
+  qh<=high;
+end behave;
+```
+
 ## FINAL report text (2026-12-28)
 
 She asked: no question-answer layout, answers woven into the text, key
