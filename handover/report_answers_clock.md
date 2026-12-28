@@ -480,6 +480,9 @@ to make it. Sent her cnt60v.vhd, cnt24v.vhd and matching .bsf symbols
 (same size and pins as cnt60/cnt24, so they swap in place in a copy
 clock_vhdl.bdf). GHDL: full clock compared with the original counters
 over about 75 min of clock time incl. sc, sb and 23 -> 00, always equal.
+Her laptop cannot be reached from the cloud session (no Remote Control
+folder listed), so she got a finished schematic clock_v3.bdf = her
+clock_idea.bdf logic with cnt60v/cnt24v already placed (netlist checked).
 NOT compiled in Quartus and NOT in the report yet: wait for her
 screenshot and result, then add it as a section after 4.1. cnt24v is the
 same with 2 and 3 and without clr. The code is mine; ask her to explain
