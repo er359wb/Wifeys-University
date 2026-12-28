@@ -703,11 +703,10 @@ the six digits to the decoder.
 
 ### 4. Other solutions
 
-The first two changes in this section do the same work as the sample
-design in another way: the time correction with one switch and the
-counters in VHDL. The sound switch and the pause are small additions.
-The complete schematic with all four changes is on the last page (Figure
-7).
+The sample design can be made in other ways too. I tried two: time
+correction with one switch, and counters written in VHDL. I also added a
+sound switch and a pause, which the sample does not have. Figure 7 on
+the last page is the complete schematic with all of this.
 
 The sample project was made for an old Cyclone chip, and my version of
 Quartus does not compile for it without a license, so I changed the
@@ -743,17 +742,17 @@ digit:
 
 On every rising edge only one branch is performed. If the counter shows
 29, low is 9 but high is 2, so the branch low=9 is performed and the
-next number is 30. At 59 the branch above it works and the counter goes
-back to 00. The output tc is 0 only at 59, the same as the NAND gate in
-cnt60. The hours counter cnt24v.vhd is written in the same way for 23
-and has no clr.
+next number is 30. The branch for 59 has to stand above it, because at
+59 low is 9 too, and without this order the counter would go to 60. The
+output tc is 0 only at 59, the same as the NAND gate in cnt60. The hours
+counter cnt24v.vhd is written in the same way for 23 and has no clr.
 
-The new blocks have the same inputs and outputs as cnt60 and cnt24, so I
-put them in the same places and the rest of the circuit did not change.
-This version is clock_v3.bdf. It uses 94 logic elements, and the version
-with the T74LS160 chips uses 92; both have 39 registers. So the size is
+In clock_v3.bdf the blocks cnt60v and cnt24v stand in the places of
+cnt60 and cnt24. Their inputs and outputs are the same, so the rest of
+the circuit did not change. This version uses 94 logic elements and the
+one with the T74LS160 chips uses 92; both have 39 registers. The size is
 almost the same, but the VHDL counter is easier to change: for another
-modulo only the numbers in the code are different.
+modulo I only need other numbers in the code.
 
 #### 4.3 Sound switch
 
@@ -790,9 +789,9 @@ also makes sounds: low ones at 59:50, 59:52, 59:54, 59:56 and 59:58 and
 a higher one when a new hour starts. The minutes and the hours are
 corrected separately, and this is the fastest way to set the time. My
 solution needs only one switch for it but is slower (180 seconds against
-3 for a change of 12 hours). The counters can also be written in VHDL,
-and the circuit stays almost the same size. My version can be paused,
-and its sound can be turned off.
+3 for a change of 12 hours). With the counters in VHDL the clock works
+the same way and has almost the same size. My version can also be
+paused, and its sound can be turned off.
 
 ### 6. Where the questions are answered
 
