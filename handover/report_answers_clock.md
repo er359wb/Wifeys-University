@@ -536,6 +536,8 @@ She asked: no question-answer layout, answers woven into the text, key
 answers highlighted (bold), no table for the questions at the end. Then
 rewritten with her own humanize-text skill. This replaces all "Report
 text" above. ** marks bold.
+Section 4 explains her clock (clock_v3.bdf) part by part like section 3; the
+paragraph about Cyclone and compilation was removed at her request.
 
 ### 1. Introduction
 
@@ -544,9 +546,10 @@ hours, minutes and seconds and shows them on six digital tubes. The time
 can be corrected with switches, and a speaker makes a sound before every
 new hour.
 
-I start with the whole circuit and then explain each part of it. Section
-4 shows other solutions that I tried. The answers to the ten questions
-are inside the text in **bold**, and section 6 shows where to find them.
+I start with the sample design: first the whole circuit, then each part
+of it. Section 4 explains my own solution in the same way. The answers
+to the ten questions are inside the text in **bold**, and section 6
+shows where to find them.
 
 ### 2. System overview
 
@@ -566,7 +569,7 @@ minutes and sc clears the seconds.
 
 [Figure 1. Top-level schematic of the clock (clock.bdf)]
 
-### 3. How the clock works
+### 3. How the sample design works
 
 #### 3.1 Frequency divider
 
@@ -701,42 +704,21 @@ developer, with the line y<=A when S='0' else B; in it. One more
 multiplexer is written inside dtsm: the process p2, which passes one of
 the six digits to the decoder.
 
-### 4. Other solutions
+### 4. My solution
 
-The sample design can be made in other ways too. I tried two: time
-correction with one switch, and counters written in VHDL. I also added a
-sound switch and a pause, which the sample does not have. Figure 7 on
-the last page is the complete schematic with all of this.
+My clock does the same work as the sample design, but the counting and
+the time correction are made in another way. It also has two new
+switches: run for a pause and mute_n for the sound. The frequency
+divider, the display block dtsm and the block zdbs are the same as in
+section 3, so here I explain the other parts. The complete schematic is
+on the last page (Figure 7).
 
-The sample project was made for an old Cyclone chip, and my version of
-Quartus does not compile for it without a license, so I changed the
-device to MAX 10 (10M50DAF484C7G). After that the full compilation was
-successful, with 0 errors.
+#### 4.1 Counting the time
 
-#### 4.1 One switch for the time correction
-
-In the sample design the hours do not move while the minutes are
-corrected. In my solution the minutes always push the hours, also during
-correction, so one switch (sb) is enough. The minutes run fast, every
-step from 59 to 00 adds one hour, and after 23:59 the clock goes back to
-00:00.
-
-I removed the multiplexer of the hours (inst5) and the NAND2 gate before
-it, and connected the tc output of the minutes counter straight to clk
-of the hours counter (Figure 4). The switch sa is not needed any more.
-
-[Figure 4. The minutes counter (inst1) drives the hours counter (inst) directly]
-
-The disadvantage is that a big change is slow. To go from 08:00 to 20:00
-the minutes have to make 720 steps, which is 180 seconds. In the sample
-design it takes 3 seconds.
-
-#### 4.2 Counters in VHDL
-
-In the sample design a counter is a schematic with two T74LS160 chips
-and a NAND gate. The same counter can be one VHDL file, cnt60v.vhd. This
-is its main part, where low is the units digit and high is the tens
-digit:
+The seconds (inst2) and the minutes (inst1) are counted by the block
+cnt60v, and the hours (inst) by cnt24v. There are no T74LS160 chips
+inside. Each counter is one VHDL file, and this is the main part of
+cnt60v.vhd, where low is the units digit and high is the tens digit:
 
 [process and tc line of cnt60v.vhd]
 
@@ -744,36 +726,50 @@ On every rising edge only one branch is performed. If the counter shows
 29, low is 9 but high is 2, so the branch low=9 is performed and the
 next number is 30. The branch for 59 has to stand above it, because at
 59 low is 9 too, and without this order the counter would go to 60. The
-output tc is 0 only at 59, the same as the NAND gate in cnt60. The hours
-counter cnt24v.vhd is written in the same way for 23 and has no clr.
+hours counter cnt24v.vhd is written in the same way for 23 and has no
+clr.
 
-In clock_v3.bdf the blocks cnt60v and cnt24v stand in the places of
-cnt60 and cnt24. Their inputs and outputs are the same, so the rest of
-the circuit did not change. This version uses 94 logic elements and the
-one with the T74LS160 chips uses 92; both have 39 registers. The size is
-almost the same, but the VHDL counter is easier to change: for another
-modulo I only need other numbers in the code.
+The output tc is 0 only at the last number, 59, and goes back to 1 at
+00. This rising edge pushes the next counter. The tc of the seconds is
+the wire cs, which goes through mux2 to the minutes. The tc of the
+minutes is the wire cm, and it goes straight to clk of the hours (Figure
+4).
 
-#### 4.3 Sound switch
+[Figure 4. The minutes counter cnt60v pushes the hours counter cnt24v through the wire cm]
 
-The clock makes sounds at night too, so I added a switch to turn them
-off. It is a new input mute_n and an AND2 gate before the speaker
-(Figure 5). When mute_n is 1, the sound works as before. When it is 0,
-the output of the gate is always 0 and the speaker is silent.
+This circuit uses 94 logic elements, and with the T74LS160 chips it was
+92, so the size is almost the same. But the VHDL counter is easier to
+change: for another modulo I only need other numbers in the code.
 
-[Figure 5. The sound switch mute_n]
+#### 4.2 Time correction
 
-#### 4.4 Pause
+The time is corrected with one switch, sb. When sb is 1, mux2 (inst13)
+gives cs to the minutes and the clock counts normally. When sb is 0, it
+gives hz4, and the minutes make 4 steps per second. The hours follow the
+minutes: every step from 59 to 00 adds one hour, and after 23:59 the
+clock goes back to 00:00.
 
-The input run stops the clock. It controls the AND2 gate inst9, which
-stands before the seconds counter (Figure 6). When run is 1, the 1 Hz
+In the sample design the hours stand still while the minutes are
+corrected, so they need their own switch sa, a second multiplexer and a
+NAND2 gate. My clock works without these parts. The disadvantage is that
+a big change is slow. To go from 08:00 to 20:00 the minutes have to make
+720 steps, which is 180 seconds; in the sample design it takes 3
+seconds.
+
+The seconds are cleared with the switch sc, the same as before.
+
+#### 4.3 Pause
+
+The switch run stops the clock. The 1 Hz signal does not go directly to
+the seconds counter; it goes through the AND2 gate inst9 (Figure 5), and
+the output hz1_run is the clock of the seconds. When run is 1, the
 signal goes through. When run is 0, the gate gives only 0; there are no
 rising edges, and the seconds stand still.
 
-[Figure 6. The pause circuit in front of the seconds counter (inst2)]
+[Figure 5. The pause circuit]
 
-This switch bounces too, and every jump could add an extra second. That
-is why there is a D flip-flop (inst12) after it. The flip-flop changes
+The switch bounces, and every jump could add an extra second. That is
+why there is a D flip-flop (inst12) after it. The flip-flop changes
 run_q only on the rising edge of hz1, and at this moment the AND2 gate
 already has 0 from the NOT gate, so the counter does not see the change.
 
@@ -781,6 +777,16 @@ The pause can also be used for setting the time. The minutes still react
 to sb, because in correction they use hz4 and do not need the seconds.
 The user can stop the clock, set the time and start it again at the
 right moment.
+
+#### 4.4 Sound
+
+The sound is made in the same way as in the sample design, with zdbs,
+two AND gates and an OR gate. After the OR gate there is one more AND2
+gate with the switch mute_n (Figure 6). When mute_n is 1, the sound goes
+to the speaker. When it is 0, the output of the gate is always 0 and the
+speaker is silent, for example at night.
+
+[Figure 6. The sound circuit with the switch mute_n]
 
 ### 5. Conclusion
 
@@ -790,8 +796,8 @@ a higher one when a new hour starts. The minutes and the hours are
 corrected separately, and this is the fastest way to set the time. My
 solution needs only one switch for it but is slower (180 seconds against
 3 for a change of 12 hours). With the counters in VHDL the clock works
-the same way and has almost the same size. My version can also be
-paused, and its sound can be turned off.
+the same way and has almost the same size. It can also be paused, and
+its sound can be turned off.
 
 ### 6. Where the questions are answered
 
@@ -803,4 +809,4 @@ chime is in 3.5. The dynamic scan with its screenshot and code (question
 8) is in section 3.6. The flip-flops and the multiplexers (questions 9
 and 10) are in section 3.7.
 
-[Figure 7. My version of the clock with all changes (clock_v3.bdf)]
+[Figure 7. Top-level schematic of my clock (clock_v3.bdf)]
