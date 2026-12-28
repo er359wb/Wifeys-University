@@ -483,8 +483,10 @@ over about 75 min of clock time incl. sc, sb and 23 -> 00, always equal.
 Her laptop cannot be reached from the cloud session (no Remote Control
 folder listed), so she got a finished schematic clock_v3.bdf = her
 clock_idea.bdf logic with cnt60v/cnt24v already placed (netlist checked).
-NOT compiled in Quartus and NOT in the report yet: wait for her
-screenshot and result, then add it as a section after 4.1. cnt24v is the
+Compiled by her 2026-12-28, Quartus 25.1: 0 errors, 17 warnings, 94 logic
+elements, 39 registers, 16 pins (74160 version: 92, 39, 16). She sent the
+full schematic screenshot. NOT in the report yet: wait for her answer on
+"counter shows 29, which branch, what next?", then add it as a section after 4.1. cnt24v is the
 same with 2 and 3 and without clr. The code is mine; ask her to explain
 the four branches before it goes into the report.
 
