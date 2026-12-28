@@ -472,40 +472,39 @@ display and also makes sounds. It gives low sounds at 59:50, 59:52,
 clock is built so that the minutes and the hours can be corrected
 separately, which is the fastest way to set the time.
 
-## FINAL report text (2026-12-27)
+## FINAL report text (2026-12-28)
 
 She asked: no question-answer layout, answers woven into the text, key
-sentences highlighted (bold), human style, and at the end only a plain
-list of sections per question (no table). This replaces all "Report text"
-above. ** marks bold.
+answers highlighted (bold), no table for the questions at the end. Then
+rewritten with her own humanize-text skill. This replaces all "Report
+text" above. ** marks bold.
 
 ### 1. Introduction
 
-In this project I studied a digital clock that was designed in Quartus
-Prime. The clock counts hours, minutes and seconds, and it shows them on
-six digital tubes. The user can correct the time with switches, and a
-speaker makes a sound when a new hour is coming.
+The clock in this project was designed in Quartus Prime. It counts
+hours, minutes and seconds and shows them on six digital tubes. The time
+can be corrected with switches, and a speaker makes a sound before every
+new hour.
 
-First I describe the whole circuit, and then I go through it part by
-part. After that I show my own version of the clock with three changes.
-The most important points are written in **bold**, and section 6 shows
-where each question of the task is answered.
+I start with the whole circuit and then explain each part of it. Section
+4 is about my own version of the clock. The answers to the ten questions
+are inside the text in **bold**, and section 6 shows where to find them.
 
 ### 2. System overview
 
-Figure 1 on the next page shows the top-level schematic, clock.bdf.
-Everything starts from one input signal, clk. It goes into the block
-freq_divider, which makes slower signals from it.
+Figure 1 on the next page is the top-level schematic, clock.bdf. The
+only clock input is clk. It goes into the block freq_divider, which
+makes four slower signals from it.
 
-Three counters keep the time. The seconds are counted by inst2 and the
-minutes by inst1. Both are modulo-60 counters (cnt60). The hours are
-counted by inst, a modulo-24 counter (cnt24). When one counter finishes
-its round, it pushes the next one.
+The time is kept by three counters: inst2 for the seconds, inst1 for the
+minutes and inst for the hours. The first two are modulo-60 counters
+(cnt60) and the last one is modulo-24 (cnt24). When the seconds finish a
+round they push the minutes, and the minutes push the hours.
 
-The other blocks use this time. The block dtsm shows it on the display.
-The block zdbs checks if a new hour is close and turns on the sound. The
-switches sa, sb and sc are for the user: sa corrects the hours, sb
-corrects the minutes, and sc clears the seconds.
+On the right side there is dtsm, the block for the display. At the
+bottom there is zdbs, which turns on the sound when a new hour is close.
+The user has three switches: sa corrects the hours, sb corrects the
+minutes and sc clears the seconds.
 
 [Figure 1. Top-level schematic of the clock (clock.bdf)]
 
@@ -513,232 +512,208 @@ corrects the minutes, and sc clears the seconds.
 
 #### 3.1 Frequency divider
 
-The input clk is 1024 Hz, which is too fast for counting seconds. That
-is why the clock needs the block freq_divider (inst6). Inside it there
-is a 10-bit binary counter q that adds 1 on every rising edge of clk.
-Every next bit of a binary counter is two times slower than the bit
-before it, so different bits give different frequencies:
+clk is 1024 Hz, too fast for counting seconds, so the block freq_divider
+(inst6) makes slower signals from it. Inside there is a 10-bit binary
+counter q that adds 1 on every rising edge of clk. Each bit of a binary
+counter is two times slower than the bit before it. For example, q(9) is
+1024 times slower than clk, and this gives exactly 1 Hz. **The circuit
+uses five clock signals:**
 
-[table: [[Output,Bit,Times slower than clk,Frequency],[hz512,q(0),2,512 Hz],[hz64,q(3),16,64 Hz],[hz4,q(7),256,4 Hz],[hz1,q(9),1024,1 Hz]]]
+[table: [[Signal,Bit of q,Frequency,Used for],[clk,input,1024 Hz,divider, display, high sound],[hz512,q(0),512 Hz,low sound before a new hour],[hz64,q(3),64 Hz,D flip-flops after the switches],[hz4,q(7),4 Hz,fast time correction],[hz1,q(9),1 Hz,counting the seconds]]]
 
-Together with clk, **the circuit uses five clock signals, and each of
-them has its own job:**
-
-1. **hz1 (1 Hz)** counts the seconds.
-2. **hz4 (4 Hz)** is used for the fast time correction of the minutes and the hours.
-3. **hz64 (64 Hz)** is the clock of the three D flip-flops after the switches.
-4. **hz512 (512 Hz)** is the low sound before a new hour.
-5. **clk (1024 Hz)** is the input of the divider, the clock of the display block, and the high sound at the new hour.
-
-If we take the frequency divider away, only clk is left. We could
-connect clk straight to the seconds counter, but then **the clock would
-count 1024 seconds in one real second**, so it would be useless. There
-would also be no fast correction and no low sound, because hz4 and hz512
-come from the divider. Only the high sound would still work, because it
+What if there is no frequency divider? Then only clk is left. If clk
+goes straight to the seconds counter, **the clock runs 1024 times too
+fast**. There is also no fast correction and no low sound, because hz4
+and hz512 come from the divider. The high sound still works, since it
 uses clk itself.
 
 #### 3.2 Counting the time
 
-The counters are built in the same way as in Lab 3. Each one has two
-T74LS160 chips, one for the units and one for the tens, and a NAND gate.
-Figure 2 shows cnt60. The T74LS160 is a VHDL version of the 74160 and
-only the pin names are different: p and t are ENP and ENT, ld is LDN,
-clr is CLRN.
+The counters are built like the ones in Lab 3, from two T74LS160 chips
+(units and tens) and a NAND gate. The chips cannot be seen in clock.bdf;
+you have to double-click cnt60 to open its schematic (Figure 2).
+T74LS160 is a VHDL version of the 74160 with other pin names: p and t
+are ENP and ENT, ld is LDN, clr is CLRN.
 
 [Figure 2. Inside the modulo-60 counter (cnt60.bdf)]
 
-**The seconds counter adds 1 every second because its clk input gets
-hz1.** This signal is 1 Hz, so it has exactly one rising edge per
-second, and the counter makes one step on each of them.
+**The seconds counter counts every second because its clk input gets
+hz1.** At 1 Hz there is one rising edge per second, and the counter adds
+1 on each rising edge.
 
-At 59 the counter has to start again. The NAND gate looks at the bits
-that are 1 in the number 59 (tens 0101 and units 1001), so its output
-becomes 0 only at 59. This 0 goes to ld of both chips, and on the next
-rising edge they load 0000 instead of counting. After 59 we see 00. The
-hours work in the same way, but there the gate reacts to 23.
+After 59 it has to start again. The NAND gate takes the bits that are 1
+in the number 59 (0101 for the tens, 1001 for the units), so its output
+is 0 only at 59. This output goes to ld of both chips. With ld = 0 they
+load 0000 on the next rising edge, and after 59 comes 00. In cnt24 the
+gate does the same at 23.
 
-The same NAND output also tells the next counter when to move. For the
-seconds this wire is called cs. It is 0 at 59 and goes back to 1 at 00,
-which is a rising edge. So the minutes add 1 exactly at this moment, and
-10:15:59 becomes 10:16:00.
+The NAND output has a second use. In the seconds counter it leaves the
+block as the wire cs and goes to the minutes. cs is 0 at 59 and goes
+back to 1 at 00, and this rising edge adds 1 to the minutes: 10:15:59
+becomes 10:16:00.
 
 #### 3.3 Time correction
 
-In normal work the minutes move only once in 60 seconds, so it would
-take very long to set the clock. To correct them quickly, the circuit
-gives the counter another clock. **During correction the counter gets
-hz4 instead of the normal carry, so it makes 4 steps per second.** For
-example, to go from 10:15 to 10:40 we need 25 steps, which is only about
-6 seconds.
+Normally the minutes move once in 60 seconds, so setting the clock this
+way would take very long. **For fast correction the counter gets hz4 as
+its clock, and then it makes 4 steps per second.** To go from 10:15 to
+10:40 we need 25 steps, about 6 seconds.
 
-The multiplexer mux2 chooses between these two clocks. For the minutes
-it is inst13. Its input A is cs, the carry from the seconds, and its
-input B is hz4. The switch sb decides which one goes through:
-
-[table: [[Switch sb,S of mux2,Clock of the minutes,Mode],[1,0,cs,normal timing],[0,1,hz4,time correction]]]
-
-So **the position of the switch tells the clock if it is normal timing
-or time correction.** The value of S is opposite to the switch because
-there is a NOT gate between them.
+The clock of the minutes is chosen by the multiplexer mux2 (inst13). Its
+input A is cs, the carry from the seconds, and its input B is hz4. **The
+switch sb tells the clock which mode it is in.** When sb is 1, the
+select input S is 0 and the minutes get cs, which is normal timing. When
+sb is 0, S is 1 and the minutes get hz4. The values of sb and S are
+opposite because there is a NOT gate between them.
 
 The hours have their own switch sa and their own multiplexer inst5, so
-they can be corrected separately. There is one more detail here. When
-the minutes run fast, they pass 59 many times, and the hours should not
-move because of this. A NAND2 gate before inst5 takes care of it: while
-sb is 0, its output stays 1, so the hours get no rising edges from the
-minutes.
+they are corrected separately. But there is a problem: when the minutes
+run fast they pass 59 again and again, and each time they could push the
+hours. The NAND2 gate before inst5 stops this. While sb is 0 its output
+stays at 1, so the hours get no rising edges from the minutes.
 
 #### 3.4 Clearing the seconds
 
-The seconds are not corrected with hz4, they are just cleared. The
-switch sc is connected through a D flip-flop (inst15) to the clr input
-of the seconds counter. **When sc is 0, both chips of the counter are
-cleared, and the seconds go directly to 00.** They do not have to count
-up to 59 first. The clear happens on the next rising edge of hz1, so we
-wait one second at most. The seconds stay at 00 until sc is 1 again.
+The seconds have no fast correction. They have the switch sc, which goes
+through a D flip-flop (inst15) to the clr input of the counter. **When
+sc is 0, both chips are cleared and the seconds go directly to 00**,
+without counting up to 59 first. This happens on the next rising edge of
+hz1, so it takes one second at most. The seconds stay at 00 until sc is
+1 again.
 
 #### 3.5 Hourly chime
 
-The block zdbs (inst7) watches the minutes and the seconds. It does not
-need the hours, because the sound is the same every hour. **At 59:50,
-59:52, 59:54, 59:56 and 59:58 the speaker gives a low sound, and at
-00:00 it gives one high sound.** Each sound is one second long.
+The sound is the same every hour, so the block zdbs (inst7) needs only
+the minutes and the seconds. **The speaker gives a low sound at 59:50,
+59:52, 59:54, 59:56 and 59:58, and a high sound at 00:00.** Each one is
+one second long.
 
-The block zdbs does not make the sound itself, it only says when to play
-it. Its output sig500 is 1 at the five moments before the new hour, and
-sig1k is 1 at 00:00. Two AND gates work like doors. The first one lets
-hz512 through while sig500 is 1, and the second one lets clk (1024 Hz)
-through while sig1k is 1. Then an OR gate joins both sounds into one
-output, speaker.
+zdbs decides when to play. Its output sig500 is 1 at the five moments
+before the new hour, and sig1k is 1 at 00:00. The sounds come from the
+clock signals: one AND gate lets hz512 through while sig500 is 1, and
+another lets clk (1024 Hz) through while sig1k is 1. Both gates go into
+an OR gate, and its output is speaker.
 
 #### 3.6 Dynamic scan
 
-The clock has six tubes, but they all share the same seven wires
-seg[6..0]. If all tubes were on together, they would show the same
-digit. For this reason the digits are shown one after another, and
-**this is done by the component dtsm (inst8)**, shown in Figure 3. The
-output seg says which digit to draw, and the output sel says which tube
-is on.
+All six tubes share the same seven wires, seg[6..0]. If they were all on
+together, they would show the same digit six times. So the digits are
+shown one after another, and **the component that does it is dtsm
+(inst8)**, shown in Figure 3. Its output seg draws the digit and its
+output sel turns on one tube.
 
 [Figure 3. The dynamic scan block dtsm (inst8)]
 
-The table shows one full round when the time is 12:34:56:
+This is one full round when the time is 12:34:56:
 
 [table: [[sel,000,001,010,011,100,101],[Digit taken,h tens,h units,m tens,m units,s tens,s units],[Shown,1,2,3,4,5,6]]]
 
-One round takes 6 rising edges of clk, so there are 1024 / 6 = about 171
-rounds per second. **Only one tube is on at a time, but our eyes see all
-six digits together,** because everything above 25 rounds per second
-looks stable. If the clock of this block were only 60 Hz, there would be
-10 rounds per second and the display would flicker.
+A round takes 6 rising edges of clk, so there are 1024 / 6 = about 171
+rounds per second. Above 25 the eye sees a stable picture, and all six
+digits seem to be on at the same time. With a 60 Hz clock there would be
+only 10 rounds per second and the display would flicker.
 
-The block is written in VHDL and has three processes:
+The VHDL code below has three processes. The first, p1, counts sel1 from
+0 to 5 again and again. p2 takes the digit that belongs to this value of
+sel1, and p3 changes the digit into seven segments. The digit 1, for
+example, becomes 0000110, which means that only the segments b and c are
+on.
 
-1. **p1** counts sel1 from 0 to 5 again and again, one step on every rising edge of clk.
-2. **p2** takes the digit that belongs to this value of sel1.
-3. **p3** changes the digit into seven segments. For example, the digit 1 becomes 0000110, so only the segments b and c are on.
-
-The full code of dtsm.vhd:
+The code of dtsm.vhd:
 
 [code of dtsm.vhd]
 
-#### 3.7 Flip-flops and multiplexers in the design
+#### 3.7 Flip-flops and multiplexers
 
-**The circuit has three D flip-flops on the top level: inst12, inst14
-and inst15.** They stand after the switches sa, sb and sc. A real switch
-bounces, which means that its signal jumps several times in a few
-milliseconds when we move it. The flip-flop takes the value of the
-switch only on a rising edge of hz64, about every 16 ms, and does not
-see the jumps between the edges. After it the signal is clean.
+**There are three D flip-flops in the top-level schematic: inst12,
+inst14 and inst15**, one after each switch. They are needed because a
+real switch bounces: when we move it, its signal jumps several times in
+a few milliseconds. The flip-flop looks at the switch only on the rising
+edges of hz64, about every 16 ms, and the jumps between two edges do not
+get through.
 
-There are more flip-flops inside the counters, because one flip-flop
-keeps one bit. The six T74LS160 chips have 6 × 4 = 24 of them, the
-frequency divider has 10, and the counter sel1 in dtsm has 3.
+The counters have flip-flops inside too, one for each bit. The six
+T74LS160 chips have 6 × 4 = 24, the frequency divider has 10 and the
+counter sel1 in dtsm has 3.
 
-**There are also two multiplexers mux2 on the top level.** As described
-in section 3.3, inst13 chooses the clock of the minutes and inst5
-chooses the clock of the hours. **They were customized by the developer,
-they are not built-in.** When mux2 is opened in Quartus, it shows the
-file mux2.vhd from the project with the line y<=A when S='0' else B;
-
-One more multiplexer is inside dtsm. It is the process p2, which passes
-one of the six digits to the decoder. It is also written in VHDL by the
-developer.
+**There are two multiplexers mux2: inst13 chooses the clock of the
+minutes and inst5 the clock of the hours. Both are customized.** I
+opened mux2 in Quartus and it showed the file mux2.vhd, written by the
+developer, with the line y<=A when S='0' else B; in it. One more
+multiplexer is written inside dtsm: the process p2, which passes one of
+the six digits to the decoder.
 
 ### 4. My own version of the clock
 
-I also tried to find other solutions. I saved the schematic as
-clock_idea.bdf and made three changes in it. The full compilation in
-Quartus Prime for the MAX 10 device was successful, with 0 errors.
+For the other solutions I saved the schematic as clock_idea.bdf and
+changed three things in it. The sample project was made for an old
+Cyclone chip, and my version of Quartus does not compile for it without
+a license, so I changed the device to MAX 10 (10M50DAF484C7G). After
+that the full compilation was successful, with 0 errors. My version uses
+92 logic elements and 16 pins.
 
 #### 4.1 One switch for the time correction
 
 In the sample design the hours do not move while the minutes are
-corrected. My idea is the opposite: **the minutes always push the hours,
-also during correction.** Then the user needs only one switch, sb. The
-minutes run fast, every step from 59 to 00 adds one hour, and after
-23:59 the clock goes back to 00:00.
+corrected. In my version the minutes always push the hours, also during
+correction, so one switch (sb) is enough. The minutes run fast, every
+step from 59 to 00 adds one hour, and after 23:59 the clock goes back to
+00:00.
 
-For this I removed the multiplexer of the hours (inst5) and the NAND2
-gate before it. The tc output of the minutes counter now goes straight
-to the clk input of the hours counter (Figure 4). The switch sa is not
-needed any more, so this part of the circuit became simpler.
+I removed the multiplexer of the hours (inst5) and the NAND2 gate before
+it, and connected the tc output of the minutes counter straight to clk
+of the hours counter (Figure 4). The switch sa is not needed any more.
 
 [Figure 4. The minutes counter (inst1) drives the hours counter (inst) directly]
 
-The disadvantage is the time. To go from 08:00 to 20:00 the minutes have
-to make 720 steps, which is 180 seconds. In the sample design the same
-correction takes only 3 seconds.
+The disadvantage is that a big change is slow. To go from 08:00 to 20:00
+the minutes have to make 720 steps, which is 180 seconds. In the sample
+design it takes 3 seconds.
 
 #### 4.2 Sound switch
 
-At night the hourly sound can be annoying, so I added a switch for it.
-It is a new input, mute_n, with an AND2 gate before the speaker (Figure
-5). When mute_n is 1, the clock sounds as usual. **When mute_n is 0, the
-output of the gate is always 0 and there is no sound.**
+The clock makes sounds at night too, so I added a switch to turn them
+off. It is a new input mute_n and an AND2 gate before the speaker
+(Figure 5). When mute_n is 1, the sound works as before. When it is 0,
+the output of the gate is always 0 and the speaker is silent.
 
 [Figure 5. The sound switch mute_n]
 
 #### 4.3 Pause
 
-The last change is a pause. The new input run controls an AND2 gate
-(inst9) before the seconds counter (Figure 6). When run is 1, the 1 Hz
-signal goes through and the clock works normally. **When run is 0, the
-gate gives only 0. There are no rising edges, so the seconds stand
-still.**
+The input run stops the clock. It controls the AND2 gate inst9, which
+stands before the seconds counter (Figure 6). When run is 1, the 1 Hz
+signal goes through. When run is 0, the gate gives only 0; there are no
+rising edges, and the seconds stand still.
 
 [Figure 6. The pause circuit in front of the seconds counter (inst2)]
 
-This switch can bounce too, and every jump could add an extra second. So
-I put a D flip-flop (inst12) after it. It changes run_q only on the
-rising edge of hz1, and at this moment the NOT gate already gives 0 to
-the AND2 gate, so the counter does not notice the change.
+This switch bounces too, and every jump could add an extra second. That
+is why there is a D flip-flop (inst12) after it. The flip-flop changes
+run_q only on the rising edge of hz1, and at this moment the AND2 gate
+already has 0 from the NOT gate, so the counter does not see the change.
 
-The pause also helps to set the time. The minutes can still be corrected
-with sb, because they use hz4 and not the seconds. So the user can stop
-the clock, set the time, and start it at the right moment.
+The pause can also be used for setting the time. The minutes still react
+to sb, because in correction they use hz4 and do not need the seconds.
+The user can stop the clock, set the time and start it again at the
+right moment.
 
 ### 5. Conclusion
 
 This project is a digital clock that shows the time on a display and
-also makes sounds. It gives low sounds at 59:50, 59:52, 59:54, 59:56 and
-59:58 and a higher sound when a new hour starts. The clock is built so
-that the minutes and the hours can be corrected separately, which is the
-fastest way to set the time. In my own version one switch corrects both
-the minutes and the hours, the sound can be turned off, and the clock
-can be paused.
+also makes sounds: low ones at 59:50, 59:52, 59:54, 59:56 and 59:58 and
+a higher one when a new hour starts. The minutes and the hours are
+corrected separately, and this is the fastest way to set the time. My
+version needs only one switch for it but is slower (180 seconds against
+3 for a change of 12 hours). It can also be paused, and its sound can be
+turned off.
 
 ### 6. Where the questions are answered
 
-All ten questions of the task are answered in the text above:
-
-1. How the seconds counter counts every second: section 3.2.
-2. How the rapid time correction works: section 3.3.
-3. How the seconds are cleared quickly: section 3.4.
-4. How the clock distinguishes normal timing and time correction: section 3.3.
-5. Which clock signals are used, their frequencies and purposes: section 3.1.
-6. How the hourly chime functions: section 3.5.
-7. What happens without the frequency divider: section 3.1.
-8. Which component does the dynamic scan, with its screenshot and VHDL code: section 3.6.
-9. Which flip-flops are used: section 3.7.
-10. Which multiplexers are used, their role and who made them: sections 3.3 and 3.7.
+Questions 5 and 7 (clock signals, frequency divider) are answered in
+section 3.1 and question 1 (counting every second) in section 3.2.
+Questions 2 and 4 about the time correction are in section 3.3, question
+3 about clearing the seconds is in 3.4, and question 6 about the hourly
+chime is in 3.5. The dynamic scan with its screenshot and code (question
+8) is in section 3.6. The flip-flops and the multiplexers (questions 9
+and 10) are in section 3.7.
